@@ -1,0 +1,2550 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+    <link rel="icon" href="data:," />
+    <title id="docTitle">2026년, 나를 돌아보는 질문</title>
+    <meta name="description" content="2026년을 돌아보는 질문 모음. 답변은 이 기기의 브라우저에만 저장됩니다." />
+    <style>
+      :root {
+        --paper: #f6f0e2;
+        --paper-soft: #fbf7ec;
+        --card: #fffdf6;
+        --ink: #2c261d;
+        --ink-soft: #5c5344;
+        --muted: #8a7f6b;
+        --line: #e2d7bf;
+        --line-soft: #ece2cc;
+        --accent: #a84e28;
+        --accent-soft: #f3e3d3;
+        --olive: #5f6b3f;
+        --focus: #a84e28;
+        --shadow: 0 1px 2px rgba(84, 64, 32, 0.05), 0 10px 28px -18px rgba(84, 64, 32, 0.35);
+        --toolbar-h: 96px;
+        --toolbar-bg: rgba(246, 240, 226, 0.92);
+        --notice-border: #e6cdb2; --notice-ink: #6d3a1e;
+      }
+      html[data-theme="dark"] {
+        --paper: #211a12; --paper-soft: #2a2116; --card: #2e2519;
+        --ink: #f0e6d2; --ink-soft: #d8c9ab; --muted: #b3a07e;
+        --line: #4d3f2a; --line-soft: #3d3122;
+        --accent: #e08a54; --accent-soft: #3d2a1a; --olive: #a9b57e;
+        --focus: #e08a54; --toolbar-bg: rgba(33, 26, 18, 0.94);
+        --notice-border: #5a4028; --notice-ink: #ecc9a3;
+        --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 28px -18px rgba(0,0,0,0.6);
+      }
+      html[data-theme="dark"] body { background-image: radial-gradient(1200px 600px at 50% -120px, rgba(224,138,84,0.12), rgba(0,0,0,0) 70%); }
+      html[data-theme="dark"] .notice { color: var(--notice-ink); border-color: var(--notice-border); }
+      html[data-theme="dark"] .btn.primary { background: var(--accent); border-color: var(--accent); color: #241708; }
+      html[data-theme="dark"] .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #241708; }
+      html[data-theme="dark"] .chip[aria-pressed="true"] .n { color: #241708; }
+      .settings-panel { margin: 18px 0 0; padding: 14px 18px; background: var(--paper-soft); border: 1px solid var(--line-soft); border-radius: 14px; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+      .settings-panel .settings-label { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
+      details.export-panel > summary { cursor: pointer; font-size: 16px; font-weight: 700; list-style: none; min-height: 40px; display: flex; align-items: center; }
+      details.export-panel > summary::-webkit-details-marker { display: none; }
+      details.export-panel > summary::after { content: "펼치기"; margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 500; }
+      details.export-panel[open] > summary::after { content: "접기"; }
+      .danger-zone { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .danger-zone p { margin: 0; flex: 1 1 220px; font-size: 13px; color: var(--muted); }
+      .filter-note { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .filter-reset { min-height: 32px; padding: 4px 12px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--ink-soft); font-size: 12.5px; font-weight: 700; }
+      .empty-state .filter-reset { margin-top: 12px; min-height: 40px; padding: 8px 18px; font-size: 14px; }
+      .q-check { display: none; color: var(--olive); font-weight: 700; margin-left: 6px; }
+      .q.answered .q-check { display: inline; }
+      .back-to-q { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); z-index: 55; min-height: 44px; padding: 10px 20px; border-radius: 99px; border: 1px solid var(--line); background: var(--ink); color: var(--paper-soft); font-size: 14px; font-weight: 700; box-shadow: var(--shadow); }
+      .back-to-q[hidden] { display: none; }
+      body.print-preview.print-answered-only .q:not(.answered),
+      body.print-preview.print-answered-only .group-section:not(:has(.q.answered)) { display: none !important; }
+      @media print { body.print-answered-only .q:not(.answered) { display: none !important; } .back-to-q, .settings-panel { display: none !important; } }
+      @media (max-width: 560px) {
+        .filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .filters::-webkit-scrollbar { display: none; }
+        .filters .chip { flex: none; white-space: nowrap; }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-bottom: 128px; scroll-padding-top: calc(var(--toolbar-h, 96px) + 12px); }
+      .chip, .q textarea, .sources a { scroll-margin-bottom: 128px; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        background-color: var(--paper);
+        background-image:
+          radial-gradient(1200px 600px at 50% -120px, rgba(255, 252, 240, 0.9), rgba(255, 252, 240, 0) 70%),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+        padding-bottom: calc(48px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- intro ---------- */
+      header.intro { padding: 52px 0 8px; }
+      .intro .meta {
+        font-size: 13px; letter-spacing: 0.14em; color: var(--accent);
+        font-weight: 700; margin: 0 0 14px;
+      }
+      h1 {
+        font-family: Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif;
+        font-size: clamp(30px, 6.4vw, 44px);
+        line-height: 1.28; font-weight: 700; margin: 0 0 16px;
+        letter-spacing: -0.01em; word-break: keep-all;
+      }
+      .intro .subtitle {
+        font-family: Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif; font-size: 19px; line-height: 1.5;
+        color: var(--accent); margin: 0 0 18px; word-break: keep-all;
+      }
+      .intro p.lead {
+        font-size: 16.5px; line-height: 1.75; color: var(--ink-soft);
+        margin: 0 0 10px; word-break: keep-all;
+      }
+      .notice {
+        margin: 26px 0 6px; padding: 16px 18px;
+        background: var(--accent-soft); border: 1px solid #e6cdb2;
+        border-radius: 14px; font-size: 14.5px; line-height: 1.65; color: #6d3a1e;
+        word-break: keep-all;
+      }
+      .notice strong { color: var(--accent); }
+      .draft-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        margin: 4px 0 18px; padding: 8px 14px; border-radius: 99px;
+        border: 1px dashed #c39a6b; background: rgba(168, 78, 40, 0.06);
+        color: #7c4a24; font-size: 13.5px; font-weight: 700; word-break: keep-all;
+      }
+      .draft-badge::before {
+        content: ""; width: 7px; height: 7px; border-radius: 50%;
+        background: var(--accent); flex: none;
+      }
+
+      /* ---------- toolbar ---------- */
+      .toolbar {
+        position: sticky; top: 0; z-index: 20;
+        margin: 22px -20px 0; padding: 14px 20px 12px;
+        background: var(--toolbar-bg);
+        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .progress-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .progress-count { font-family: Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif; font-size: 19px; font-weight: 700; }
+      .progress-count .of { color: var(--muted); font-size: 14px; font-weight: 400; }
+      .progress-bonus { font-size: 13px; color: var(--muted); }
+      .progress-bar {
+        height: 6px; border-radius: 99px; background: var(--line-soft);
+        margin: 10px 0 14px; overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%; width: 0%; border-radius: 99px;
+        background: linear-gradient(90deg, #c06a3a, var(--accent));
+        transition: width 0.45s ease;
+      }
+      .tool-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .tool-row.actions { margin-top: 8px; }
+      .closing-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 26px; }
+      button { font-family: inherit; cursor: pointer; }
+      .btn {
+        min-height: 40px; padding: 8px 16px; border-radius: 99px;
+        border: 1px solid var(--line); background: var(--card);
+        color: var(--ink); font-size: 14px; font-weight: 500;
+        display: inline-flex; align-items: center; gap: 7px;
+        transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      }
+      .btn:hover { border-color: #c9b98f; }
+      .btn:active { transform: scale(0.98); }
+      .btn.primary { background: var(--ink); border-color: var(--ink); color: var(--paper-soft); }
+      .btn.primary:hover { background: #40382a; }
+      .btn.danger { color: #9a3412; }
+      .btn svg { width: 16px; height: 16px; flex: none; }
+      .toggle-wrap { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-soft); min-height: 40px; cursor: pointer; user-select: none; }
+      .toggle-wrap.push { margin-left: auto; }
+      .switch {
+        width: 44px; height: 26px; border-radius: 99px; flex: none;
+        background: #d8cbab; position: relative; transition: background 0.2s;
+        border: none; padding: 0; min-height: 26px;
+      }
+      .switch::after {
+        content: ""; position: absolute; top: 3px; left: 3px;
+        width: 20px; height: 20px; border-radius: 50%;
+        background: #fffdf6; box-shadow: 0 1px 3px rgba(60,45,20,0.3);
+        transition: transform 0.2s;
+      }
+      .switch[aria-checked="true"] { background: var(--accent); }
+      .switch[aria-checked="true"]::after { transform: translateX(18px); }
+      .save-state { font-size: 12.5px; color: var(--muted); }
+
+      /* ---------- export panel ---------- */
+      .export-panel {
+        margin: 18px 0 0; padding: 16px 18px;
+        background: var(--paper-soft); border: 1px solid var(--line-soft);
+        border-radius: 14px;
+      }
+      .export-panel h2 { font-size: 16px; margin: 0 0 4px; font-family: inherit; }
+      .export-panel p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.6; color: var(--ink-soft); word-break: keep-all; }
+      .export-options { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 12px; }
+      .export-options label { font-size: 13.5px; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
+      .export-options select {
+        min-height: 40px; padding: 8px 12px; border-radius: 10px;
+        border: 1px solid var(--line); background: var(--card);
+        color: var(--ink); font-family: inherit; font-size: 14px;
+      }
+
+      /* ---------- filters ---------- */
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
+      .filters.sub { margin-top: 10px; }
+      .chip {
+        min-height: 40px; padding: 8px 15px; border-radius: 99px;
+        border: 1px solid var(--line); background: transparent;
+        color: var(--ink-soft); font-size: 14px; font-weight: 500;
+        transition: all 0.15s;
+      }
+      .chip .n { color: var(--muted); font-size: 12.5px; margin-left: 4px; }
+      .chip:hover { border-color: #c9b98f; color: var(--ink); }
+      .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper-soft); }
+      .chip[aria-pressed="true"] .n { color: #cbbf9f; }
+      .filter-note { font-size: 12.5px; color: var(--muted); margin: 8px 2px 0; }
+      .search-row { margin: 18px 0 0; }
+      .search-row input[type="search"] {
+        width: 100%; min-height: 44px; padding: 10px 16px; border-radius: 99px;
+        border: 1px solid var(--line); background: var(--card);
+        color: var(--ink); font-family: inherit; font-size: 15px; outline: none;
+      }
+      .search-row input[type="search"]:focus { border-color: var(--focus); box-shadow: 0 0 0 3px rgba(168, 78, 40, 0.14); }
+      .empty-state {
+        margin: 32px 0 0; padding: 28px 20px; text-align: center;
+        border: 1px dashed var(--line); border-radius: 14px;
+        color: var(--ink-soft); font-size: 15px; line-height: 1.7; word-break: keep-all;
+      }
+      .empty-state[hidden] { display: none; }
+
+      /* ---------- view toggle ---------- */
+      .view-toggle {
+        display: inline-flex; margin: 26px 0 2px; padding: 4px;
+        background: rgba(95, 107, 63, 0.1); border: 1px solid var(--line-soft);
+        border-radius: 99px; gap: 2px;
+      }
+      .view-toggle button {
+        min-height: 40px; padding: 8px 18px; border-radius: 99px; border: none;
+        background: transparent; color: var(--ink-soft);
+        font-size: 14.5px; font-weight: 500; transition: all 0.15s; white-space: nowrap;
+      }
+      .view-toggle button[aria-pressed="true"] {
+        background: var(--card); color: var(--ink); font-weight: 700;
+        box-shadow: 0 1px 4px rgba(84, 64, 32, 0.18);
+      }
+      @media (max-width: 420px) {
+        .view-toggle { display: flex; }
+        .view-toggle button { flex: 1; padding: 8px 6px; font-size: 13.5px; }
+      }
+
+      /* ---------- group sections ---------- */
+      .group-section { margin-top: 52px; }
+      .group-section.hidden { display: none; }
+      .group-head { display: flex; gap: 16px; align-items: baseline; }
+      .group-letter {
+        font-family: Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif; font-size: 30px; font-weight: 700;
+        color: var(--accent); flex: none; line-height: 1;
+      }
+      .group-head h2 { font-size: clamp(21px, 5vw, 26px); margin: 0; }
+      .group-head .group-desc { margin: 4px 0 0; font-size: 14.5px; color: var(--ink-soft); word-break: keep-all; }
+      .group-head .group-count { margin-left: auto; font-size: 13px; color: var(--muted); flex: none; }
+      .bonus-divider { margin-top: 56px; }
+      .bonus-divider.hidden { display: none; }
+      body.view-group .q-tag.group { display: none; }
+
+      /* ---------- expansion candidates ---------- */
+      .expansion-list { list-style: none; margin: 24px 0 0; padding: 0; }
+      .expansion-list li {
+        display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap;
+        padding: 16px 4px; border-bottom: 1px solid var(--line-soft);
+      }
+      .expansion-list .n {
+        font-family: Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif; font-weight: 700; font-size: 14px;
+        color: var(--muted); flex: none; width: 30px; text-align: right;
+      }
+      .expansion-list .text { flex: 1 1 220px; font-size: 16px; line-height: 1.65; word-break: keep-all; }
+      .expansion-list .seat {
+        flex: none; font-size: 12px; font-weight: 700; color: var(--olive);
+        background: rgba(95, 107, 63, 0.1); padding: 3px 9px; border-radius: 99px;
+      }
+
+      /* ---------- questions ---------- */
+      .q-list { margin: 10px 0 0; padding: 0; list-style: none; }
+      .q {
+        padding: 30px 4px 26px; border-bottom: 1px solid var(--line-soft);
+        border-radius: 6px; scroll-margin-top: calc(var(--toolbar-h, 96px) + 12px);
+      }
+      .q.hidden { display: none; }
+      .q-head { display: flex; align-items: baseline; gap: 12px; }
+      .q-num {
+        font-family: Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif; font-size: 15px; font-weight: 700;
+        color: var(--muted); flex: none; width: 30px; text-align: right;
+        transition: color 0.2s;
+      }
+      .q.answered .q-num { color: var(--accent); }
+      .q-body { flex: 1; min-width: 0; }
+      .q-text {
+        font-family: Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif;
+        font-size: clamp(19px, 4.6vw, 22px); line-height: 1.5; font-weight: 600;
+        margin: 0; word-break: keep-all;
+      }
+      .q-en {
+        margin: 7px 0 0; font-size: 13.5px; line-height: 1.55;
+        color: var(--muted); font-style: italic;
+      }
+      body.hide-en .q-en { display: none; }
+      .q-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+      .q-tag {
+        display: inline-block; font-size: 12px; font-weight: 500;
+        color: var(--olive); background: rgba(95, 107, 63, 0.1);
+        padding: 3px 9px; border-radius: 99px;
+      }
+      .q-tag.optional { color: #7c4a24; background: rgba(168, 78, 40, 0.1); font-weight: 700; }
+      a.q-tag.source { text-decoration: none; color: var(--ink-soft); background: rgba(138, 127, 107, 0.12); }
+      a.q-tag.source:hover { color: var(--accent); }
+      .bookmark-btn {
+        margin-left: auto; min-height: 40px; padding: 7px 13px; border-radius: 99px;
+        border: 1px solid var(--line); background: transparent;
+        color: var(--ink-soft); font-size: 13px; font-weight: 500;
+        display: inline-flex; align-items: center; gap: 6px;
+        transition: all 0.15s;
+      }
+      .bookmark-btn svg { width: 15px; height: 15px; flex: none; }
+      .bookmark-btn:hover { border-color: #c9b98f; color: var(--ink); }
+      .bookmark-btn[aria-pressed="true"] {
+        background: var(--accent-soft); border-color: #e0b98f; color: #7c3a16; font-weight: 700;
+      }
+      .bookmark-btn[aria-pressed="true"] svg { fill: var(--accent); stroke: var(--accent); }
+      .q textarea {
+        width: 100%; margin-top: 14px; resize: none; overflow: hidden;
+        font-family: inherit; font-size: 16px; line-height: 1.7; color: var(--ink);
+        background: var(--card); border: 1px solid var(--line-soft);
+        border-radius: 12px; padding: 13px 15px; min-height: 58px;
+        box-shadow: var(--shadow); outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      .q textarea::placeholder { color: #b3a687; }
+      .q textarea:focus {
+        border-color: var(--focus);
+        box-shadow: 0 0 0 3px rgba(168, 78, 40, 0.14);
+      }
+      .split-fields { margin-top: 14px; display: grid; gap: 12px; }
+      .split-field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink-soft); margin-bottom: 2px; word-break: keep-all; }
+      .split-field textarea { margin-top: 4px; min-height: 52px; }
+      .q.flash { animation: flash 1.6s ease; }
+      @keyframes flash {
+        0%, 55% { background: rgba(168, 78, 40, 0.1); }
+        100% { background: transparent; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .q.flash { animation: none; background: rgba(168, 78, 40, 0.08); }
+        .progress-fill { transition: none; }
+      }
+
+      /* ---------- sections ---------- */
+      section.block { margin-top: 64px; }
+      .block-head { margin-bottom: 6px; }
+      .block-head .meta { font-size: 13px; letter-spacing: 0.14em; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+      h2 {
+        font-family: Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif; font-size: clamp(24px, 5.6vw, 32px);
+        line-height: 1.35; font-weight: 700; margin: 0 0 12px; word-break: keep-all;
+      }
+      .block-head p { font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); margin: 0; word-break: keep-all; }
+
+      .method-list { list-style: none; margin: 26px 0 0; padding: 0; }
+      .method-list li {
+        display: flex; gap: 16px; padding: 20px 4px;
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .method-list .method-code {
+        font-family: Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif; font-weight: 700; font-size: 14px;
+        color: var(--accent); flex: none; padding-top: 3px; min-width: 38px;
+      }
+      .method-list h3 { font-size: 16.5px; margin: 0 0 5px; font-weight: 700; word-break: keep-all; }
+      .method-list p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--ink-soft); word-break: keep-all; }
+      .method-list .method-source { margin-top: 6px; font-size: 12.5px; }
+      .method-list .method-source a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+      .method-list .method-source a:hover { color: var(--accent); }
+
+      .sources { list-style: none; margin: 24px 0 0; padding: 0; }
+      .sources li { padding: 13px 4px; border-bottom: 1px solid var(--line-soft); font-size: 14.5px; line-height: 1.65; color: var(--ink-soft); word-break: keep-all; scroll-margin-top: calc(var(--toolbar-h, 96px) + 12px); }
+      .sources .source-code {
+        font-family: Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif; font-weight: 700; font-size: 12.5px;
+        color: var(--accent); margin-right: 8px;
+      }
+      .sources a { color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 1px solid #c9b98f; padding: 2px 0; overflow-wrap: anywhere; }
+      .sources a:hover { color: var(--accent); border-color: var(--accent); }
+      .sources .author-plain { color: var(--ink); font-weight: 700; }
+      .sources .note { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); }
+
+      .closing {
+        margin: 72px 0 8px; text-align: center;
+        font-family: Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif; font-size: 19px; line-height: 1.7;
+        color: var(--ink-soft); word-break: keep-all;
+      }
+      .closing .rule { width: 44px; height: 1px; background: #c9b98f; margin: 0 auto 22px; }
+
+      @media (max-width: 560px) {
+        .toggle-wrap.push { margin-left: 0; }
+        .bookmark-btn { margin-left: 0; }
+      }
+
+      /* ---------- print preview (in-page) ---------- */
+      .print-banner {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--ink); color: var(--paper-soft);
+        padding: 14px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+        font-size: 14px; line-height: 1.55;
+      }
+      .print-banner[hidden] { display: none; }
+      .print-banner p { margin: 0; flex: 1 1 220px; word-break: keep-all; }
+      .print-banner button {
+        flex: none; min-height: 40px; padding: 8px 16px; border-radius: 99px;
+        border: 1px solid rgba(251, 247, 236, 0.5); background: transparent;
+        color: var(--paper-soft); font-size: 14px; font-weight: 500;
+      }
+      .print-banner button.primary { background: var(--paper-soft); color: var(--ink); font-weight: 700; }
+      body.print-preview { background: #fff; }
+      body.print-preview .toolbar,
+      body.print-preview .export-panel,
+      body.print-preview .filters,
+      body.print-preview .filter-note,
+      body.print-preview .search-row,
+      body.print-preview .empty-state,
+      body.print-preview .view-toggle,
+      body.print-preview .bookmark-btn,
+      body.print-preview .notice { display: none !important; }
+      body.print-preview .q.hidden,
+      body.print-preview .group-section.hidden,
+      body.print-preview .bonus-divider.hidden { display: block; }
+      body.print-preview .q textarea {
+        box-shadow: none; border: none; border-bottom: 1px solid #ddd;
+        border-radius: 0; padding: 6px 0; background: transparent;
+      }
+      body.print-preview header.intro { padding-top: 36px; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 12px); z-index: 60;
+        background: var(--ink); color: var(--paper-soft);
+        font-size: 14px; font-weight: 500; line-height: 1.5;
+        padding: 12px 20px; border-radius: 12px; max-width: min(90vw, 440px);
+        text-align: center; opacity: 0; pointer-events: none;
+        transition: opacity 0.25s, transform 0.25s;
+        box-shadow: 0 14px 34px -12px rgba(44, 38, 29, 0.5);
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      /* ---------- confirm modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; z-index: 70;
+        background: rgba(44, 38, 29, 0.45);
+        display: flex; align-items: center; justify-content: center; padding: 20px;
+      }
+      .modal-backdrop[hidden] { display: none; }
+      .modal {
+        background: var(--paper-soft); border-radius: 16px; padding: 24px 22px;
+        max-width: 420px; width: 100%; box-shadow: 0 24px 60px -20px rgba(44, 38, 29, 0.55);
+      }
+      .modal h2 { font-size: 19px; margin: 0 0 8px; }
+      .modal p { margin: 0 0 20px; font-size: 14.5px; line-height: 1.65; color: var(--ink-soft); word-break: keep-all; }
+      .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+      :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+      /* ---------- print ---------- */
+      @media print {
+        body { background: #fff; padding-bottom: 0; }
+        .toolbar, .export-panel, .filters, .filter-note, .search-row, .empty-state,
+        .view-toggle, .toast, .notice, .toggle-wrap, .print-banner,
+        .bookmark-btn, .modal-backdrop, .closing-actions { display: none !important; }
+        .q { break-inside: avoid; padding: 16px 0; }
+        .q.hidden, .group-section.hidden, .bonus-divider.hidden { display: block; }
+        .q textarea { box-shadow: none; border: none; border-bottom: 1px solid #ddd; border-radius: 0; padding: 6px 0; }
+        header.intro { padding-top: 8px; }
+        section.block { margin-top: 36px; }
+        a { color: inherit; }
+      }
+    
+      /* ---------- v4 user draft ---------- */
+      header.intro { position: relative; padding-top: 44px; }
+      .settings-open { position: absolute; top: 34px; right: 0; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 14px; }
+      .privacy-line { font-size: 13.5px; color: var(--muted); margin: 0; word-break: keep-all; }
+      .scope-toggle { margin-top: 22px; }
+      .status-filters { margin-top: 14px; }
+      .q-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+      .info-btn { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink-soft); font-size: 18px; line-height: 1; }
+      .info-popover { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--paper-soft); color: var(--ink-soft); font-size: 14px; line-height: 1.65; word-break: keep-all; }
+      .info-popover[hidden] { display: none; }
+      .info-popover p { margin: 0 0 6px; }
+      .info-popover a { color: var(--accent); font-weight: 700; }
+      .drawer-backdrop { position: fixed; inset: 0; z-index: 65; background: rgba(44,38,29,.45); }
+      .drawer-backdrop[hidden] { display: none; }
+      .settings-drawer { position: fixed; top: 0; right: 0; z-index: 66; width: min(440px, 100vw); height: 100dvh; overflow-y: auto; padding: 22px; background: var(--paper-soft); box-shadow: -18px 0 50px rgba(44,38,29,.28); }
+      .settings-drawer[hidden] { display: none; }
+      .drawer-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+      .drawer-head h2 { margin: 0; font-size: 22px; }
+      .drawer-close { margin-left: auto; }
+      .settings-drawer .settings-panel, .settings-drawer .export-panel { margin-top: 14px; }
+      .focus-overlay { position: fixed; inset: 0; z-index: 64; overflow-y: auto; background: var(--paper); padding: 0 20px 40px; }
+      .focus-overlay[hidden] { display: none; }
+      .focus-inner { max-width: 780px; margin: 0 auto; }
+      .focus-progress { position: sticky; top: 0; height: 4px; margin: 0 -20px; background: var(--line-soft); }
+      .focus-progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width .25s ease; }
+      .focus-head { display: flex; align-items: center; gap: 12px; padding: 22px 0 4px; }
+      .focus-count { color: var(--muted); font-size: 14px; }
+      .focus-close { margin-left: auto; }
+      .focus-card-slot .q { border-bottom: none; padding-top: 36px; }
+      .focus-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 28px; }
+      .focus-actions .btn { min-height: 46px; padding: 10px 20px; }
+      body.focus-open { overflow: hidden; }
+      @media (max-width: 560px) {
+        .settings-open { top: 28px; }
+        .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
+        .focus-actions .btn { flex: 1 1 30%; justify-content: center; padding: 10px 8px; }
+      }
+      @media print {
+        .settings-open, .hero-actions, .scope-toggle, .status-filters, .info-btn,
+        .info-popover, .drawer-backdrop, .settings-drawer, .focus-overlay { display: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="print-banner" id="printBanner" hidden>
+      <p>인쇄용으로 정리한 화면입니다. <strong>지금 인쇄하기</strong>를 누르거나, 브라우저 메뉴에서 인쇄를 선택해 주세요.</p>
+      <label class="toggle-wrap" for="printAnsweredToggle" style="color:inherit">답한 질문만 인쇄
+        <button class="switch" id="printAnsweredToggle" type="button" role="switch" aria-checked="false" aria-label="답한 질문만 인쇄"></button>
+      </label>
+      <button type="button" class="primary" id="printNow">지금 인쇄하기</button>
+      <button type="button" id="printClose">돌아가기</button>
+    </div>
+    <div class="wrap">
+      <header class="intro">
+        <button class="btn settings-open" id="settingsOpenBtn" type="button" aria-haspopup="dialog" aria-controls="settingsDrawer">설정·저장</button>
+        <h1 id="mainTitle">2026년, 나를 돌아보는 질문</h1>
+        <p class="lead">전부 답하지 않아도 괜찮습니다. 마음에 걸리는 질문부터 천천히 적어 보세요.</p>
+        <div class="hero-actions">
+          <button class="btn primary" id="continueBtn" type="button">이어서 쓰기</button>
+          <button class="btn" id="focusStartBtn" type="button">한 문항씩 집중해서 쓰기</button>
+        </div>
+        <p class="privacy-line">답변과 북마크는 이 기기의 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
+      </header>
+
+      <div class="toolbar">
+        <div class="progress-row">
+          <span class="progress-count"><span id="doneCount">0</span><span class="of" id="doneOf"></span></span>
+          <span class="progress-bonus" id="scopeCount"></span>
+          <span class="progress-bonus" id="bookmarkCount"></span>
+          <span class="save-state" id="saveState" role="status" aria-live="polite"></span>
+        </div>
+        <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="tool-row">
+          <button class="btn primary" id="nextUnansweredBtn" type="button">다음 미답변</button>
+          <button class="btn" id="randomBtn" type="button">무작위 질문 뽑기</button>
+        </div>
+      </div>
+
+      <div class="view-toggle scope-toggle" role="group" aria-label="질문 범위">
+        <button type="button" id="scopeLightBtn" aria-pressed="false">가볍게 10문항</button>
+        <button type="button" id="scopeAllBtn" aria-pressed="true">전체 문항</button>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="질문 키워드 검색" aria-label="질문 키워드 검색" />
+      </div>
+      <nav class="filters status-filters" id="statusFilters" aria-label="답변 상태 필터">
+        <button class="chip" type="button" data-status="all" aria-pressed="true">전체<span class="n" id="countAll">54</span></button>
+        <button class="chip" type="button" data-status="unanswered" aria-pressed="false">미답변<span class="n" id="countUnanswered">54</span></button>
+        <button class="chip" type="button" data-status="bookmarked" aria-pressed="false">보류함<span class="n" id="countBookmarked">0</span></button>
+        <button class="chip" type="button" data-status="answered" aria-pressed="false">답변 완료<span class="n" id="countAnswered">0</span></button>
+      </nav>
+      <p class="filter-note"><span id="filterNote"></span><button class="filter-reset" id="filterResetBtn" type="button" hidden>필터 초기화</button></p>
+      <div class="empty-state" id="emptyState" hidden>
+        <span id="emptyStateText">조건에 맞는 질문이 없습니다.</span><br />
+        <button class="filter-reset" id="emptyResetBtn" type="button">필터 초기화</button>
+      </div>
+
+      <div id="questionArea"></div>
+
+      <section class="block" id="methods">
+        <div class="block-head">
+          <p class="meta">답하기 전에</p>
+          <h2>회고 관점·방법</h2>
+          <p id="methodsDesc"></p>
+        </div>
+        <ol class="method-list" id="methodList"></ol>
+      </section>
+
+      <div class="closing">
+        <div class="rule"></div>
+        <p>다 적었다면, 복사하거나 저장해<br />올해의 마지막 페이지로 남겨 두세요.</p>
+        <div class="closing-actions">
+          <button class="btn primary" data-action="copy" type="button">전체 답 복사</button>
+          <button class="btn" data-action="download" type="button">노트 파일(.md)로 저장</button>
+          <button class="btn" data-action="json-download" type="button">이어쓰기 파일(.json) 저장</button>
+          <button class="btn" data-action="print" type="button">인쇄</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="settings-drawer" id="settingsDrawer" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+      <div class="drawer-head">
+        <h2 id="settingsTitle">설정·저장</h2>
+        <button class="btn drawer-close" id="settingsCloseBtn" type="button">닫기</button>
+      </div>
+      <div class="settings-panel" aria-label="설정">
+        <span class="settings-label">설정</span>
+        <label class="toggle-wrap" for="autosaveToggle">이 기기에 자동 저장
+          <button class="switch" id="autosaveToggle" type="button" role="switch" aria-checked="true" aria-label="이 기기에 자동 저장"></button>
+        </label>
+        <label class="toggle-wrap" for="enToggle">영어 원문 보기
+          <button class="switch" id="enToggle" type="button" role="switch" aria-checked="true" aria-label="영어 원문 보기"></button>
+        </label>
+        <label class="toggle-wrap" for="themeToggle">야간 테마
+          <button class="switch" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="따뜻한 웜 다크 야간 테마"></button>
+        </label>
+      </div>
+      <section class="export-panel" aria-label="저장과 내보내기">
+        <h2>저장·내보내기</h2>
+        <p>노트 파일은 읽기 좋은 문서로 저장합니다. 이어쓰기 파일은 답변과 북마크를 담아 나중에 다시 열어 이어 쓸 수 있습니다.</p>
+        <div class="export-options">
+          <label for="exportOrder">노트 순서
+            <select id="exportOrder">
+              <option value="group" selected>챕터별</option>
+              <option value="order">질문 번호순</option>
+            </select>
+          </label>
+          <label class="toggle-wrap" for="exportEnToggle">영어 원문 포함
+            <button class="switch" id="exportEnToggle" type="button" role="switch" aria-checked="false" aria-label="노트 파일에 영어 원문 포함"></button>
+          </label>
+        </div>
+        <div class="tool-row actions">
+          <button class="btn primary" data-action="copy" type="button">전체 답 복사</button>
+          <button class="btn" data-action="download" type="button">노트 파일(.md)로 저장</button>
+          <button class="btn" data-action="json-download" type="button">이어쓰기 파일(.json) 저장</button>
+          <button class="btn" data-action="json-import" type="button">이어쓰기 파일 열기</button>
+          <input type="file" id="jsonFile" accept=".json,application/json" hidden />
+          <button class="btn" data-action="print" type="button">인쇄</button>
+        </div>
+        <div class="danger-zone">
+          <p>초기화하면 답변과 북마크, 이 기기에 저장된 내용이 모두 지워집니다.</p>
+          <button class="btn danger" data-action="reset" type="button">작성 내용 초기화</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="focus-overlay" id="focusOverlay" role="dialog" aria-modal="true" aria-labelledby="focusTitle" hidden>
+      <div class="focus-progress" aria-hidden="true"><div class="focus-progress-fill" id="focusProgressFill"></div></div>
+      <div class="focus-inner">
+        <div class="focus-head">
+          <strong id="focusTitle">한 문항씩 집중해서 쓰기</strong>
+          <span class="focus-count" id="focusCount"></span>
+          <button class="btn focus-close" id="focusCloseBtn" type="button">목록으로 돌아가기</button>
+        </div>
+        <ol class="q-list focus-card-slot" id="focusCardSlot"></ol>
+        <div class="focus-actions">
+          <button class="btn" id="focusPrevBtn" type="button">이전</button>
+          <button class="btn" id="focusSkipBtn" type="button">잠시 건너뛰기</button>
+          <button class="btn primary" id="focusNextBtn" type="button">다음</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal-backdrop" id="confirmBackdrop" hidden>
+      <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+        <h2 id="confirmTitle">확인해 주세요</h2>
+        <p id="confirmText"></p>
+        <div class="modal-actions">
+          <button class="btn" type="button" id="confirmCancel">취소</button>
+          <button class="btn primary" type="button" id="confirmOk">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="autosaveBackdrop" hidden>
+      <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="autosaveTitle">
+        <h2 id="autosaveTitle">자동 저장을 끌까요?</h2>
+        <p>자동 저장을 중단해도 이 기기에 이미 저장된 답변과 북마크는 그대로 남습니다. 저장된 내용까지 지우려면 아래에서 삭제해 주세요.</p>
+        <div class="modal-actions">
+          <button class="btn" type="button" id="autosaveCancel">취소</button>
+          <button class="btn" type="button" id="autosaveStopOnly">자동 저장만 중단</button>
+          <button class="btn danger" type="button" id="autosaveStopDelete">저장 데이터 삭제</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      var DATA = {
+  "meta": {
+    "schema_version": "3.0",
+    "version": "public",
+    "selected_count": 54,
+    "light_10": [
+      7,
+      8,
+      9,
+      42,
+      48,
+      58,
+      70,
+      75,
+      86,
+      40
+    ],
+    "h_display_order": [
+      35,
+      39,
+      60,
+      36,
+      82,
+      40,
+      72
+    ],
+    "storage_keys": [
+      "year-review-v2",
+      "year-review-v2-autosave",
+      "year-review-v2-prefs"
+    ]
+  },
+  "groups": [
+    {
+      "key": "A",
+      "label": "기록·사실",
+      "chapter": "올해의 장면들",
+      "desc": "올해 무슨 일이 있었나",
+      "sort_order": 1
+    },
+    {
+      "key": "B",
+      "label": "성취·실패·일",
+      "chapter": "해낸 것과 놓친 것",
+      "desc": "성과와 결정",
+      "sort_order": 2
+    },
+    {
+      "key": "C",
+      "label": "몸·마음·자기 돌봄",
+      "chapter": "몸과 마음 돌보기",
+      "desc": "버티는 방식",
+      "sort_order": 3
+    },
+    {
+      "key": "D",
+      "label": "관계·감사",
+      "chapter": "사람들과의 시간",
+      "desc": "누구와 어떻게 지냈나",
+      "sort_order": 4
+    },
+    {
+      "key": "E",
+      "label": "취향·감각",
+      "chapter": "좋아한 것들",
+      "desc": "맛·흥·멋의 기록",
+      "sort_order": 5
+    },
+    {
+      "key": "F",
+      "label": "돈·시간·주의",
+      "chapter": "돈·시간·주의의 흐름",
+      "desc": "자원이 어디로 갔나",
+      "sort_order": 6
+    },
+    {
+      "key": "G",
+      "label": "욕망·결핍·내년",
+      "chapter": "바라는 것과 다음 해",
+      "desc": "원한 것과 남은 것",
+      "sort_order": 7
+    },
+    {
+      "key": "H",
+      "label": "가치·사회·요약",
+      "chapter": "한 해를 해석하기",
+      "desc": "한 해를 어떻게 해석하나",
+      "sort_order": 8
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S01",
+      "author": "연말 회고 질문 원본",
+      "url": null,
+      "published_at": "2026-12-25",
+      "title_summary": "영어 질문 40개"
+    },
+    {
+      "source_id": "S03",
+      "author": "@mindcafe_korea",
+      "url": "https://www.threads.com/@mindcafe_korea/post/DSKD9jwkm_x",
+      "published_at": "2025-12-12",
+      "title_summary": "일·관계·자기 돌봄 연말 회고 질문 15가지"
+    },
+    {
+      "source_id": "S04",
+      "author": "@airplanemode_speech",
+      "url": "https://www.threads.com/@airplanemode_speech/post/DSzRMuCE1Wz",
+      "published_at": "2025-12-28",
+      "title_summary": "월별 대표 사진·키워드, 감사 인사 루틴"
+    },
+    {
+      "source_id": "S05",
+      "author": "@caxokr",
+      "url": "https://www.threads.com/@caxokr/post/DhU4n9at2dA",
+      "published_at": "2026-12-24",
+      "title_summary": "AI 대화 기록 활용 마음 영수증·장면 5컷·끊긴 일"
+    },
+    {
+      "source_id": "S06",
+      "author": "@rooftop.space",
+      "url": "https://www.threads.com/@rooftop.space/post/DhFBUvMkyOB",
+      "published_at": "2026-12-18",
+      "title_summary": "PM 회고 베스트 질문 5개와 감사 인사"
+    },
+    {
+      "source_id": "S07",
+      "author": "@davejinlife",
+      "url": "https://www.threads.com/@davejinlife/post/DhUM0zFGMgr",
+      "published_at": "2026-12-24",
+      "title_summary": "캘린더·사진첩으로 회고 한 장 완성 방식"
+    },
+    {
+      "source_id": "S08",
+      "author": "@run.4.financial.freedom",
+      "url": "https://www.threads.com/@run.4.financial.freedom/post/DhG8JNKk-kY",
+      "published_at": "2026-12-19",
+      "title_summary": "2026 회고 시리즈: 가장 큰 배움"
+    },
+    {
+      "source_id": "S09",
+      "author": "@run.4.financial.freedom",
+      "url": "https://www.threads.com/@run.4.financial.freedom/post/DhSx1kdkzPj",
+      "published_at": "2026-12-23",
+      "title_summary": "2026 회고 시리즈: Ikigai 네 축"
+    },
+    {
+      "source_id": "S10",
+      "author": "@thecaleidoscopeco",
+      "url": "https://www.threads.com/@thecaleidoscopeco/post/Dg32v_dCbhb",
+      "published_at": "2026-12-13",
+      "title_summary": "솔직한 프롬프트·그림자 작업, 댓글의 질문들"
+    },
+    {
+      "source_id": "S14",
+      "author": "Sahil Bloom",
+      "url": "https://www.sahilbloom.com/newsletter/the-personal-annual-review",
+      "published_at": "",
+      "title_summary": "Personal Annual Review 7문항"
+    },
+    {
+      "source_id": "S15",
+      "author": "Peter F. Drucker",
+      "url": null,
+      "published_at": "1999",
+      "title_summary": "Managing Oneself (Harvard Business Review)"
+    },
+    {
+      "source_id": "S17",
+      "author": "YearCompass",
+      "url": "https://yearcompass.cru.me/",
+      "published_at": "",
+      "title_summary": "연말 회고 워크북"
+    },
+    {
+      "source_id": "S19",
+      "author": "Rainer Maria Rilke",
+      "url": "http://www.swans.com/library/art9/xxx100.html",
+      "published_at": "1903",
+      "title_summary": "Letters to a Young Poet: 질문을 살아내기"
+    },
+    {
+      "source_id": "S22",
+      "author": "Tim Ferriss",
+      "url": "https://tim.blog/2025/12/26/past-year-review/",
+      "published_at": "2021",
+      "title_summary": "Past Year Review: 캘린더 긍정·부정 20% 압축"
+    },
+    {
+      "source_id": "S24",
+      "author": "Chris Guillebeau",
+      "url": "https://chrisguillebeau.com/how-to-conduct-your-own-annual-review",
+      "published_at": "2008",
+      "title_summary": "Annual Review: 영역별 목표와 한 해의 주제"
+    },
+    {
+      "source_id": "S27",
+      "author": "Marcus Aurelius",
+      "url": null,
+      "published_at": "c.170",
+      "title_summary": "Meditations: 아침 준비와 자기 점검"
+    },
+    {
+      "source_id": "S28",
+      "author": "편집 제안",
+      "url": null,
+      "published_at": "2026-12-25",
+      "title_summary": "돈·시간·주의력·자동화에 관한 질문"
+    },
+    {
+      "source_id": "S29",
+      "author": "일본 올해의 한자 (일본한자능력검정협회)",
+      "url": "https://www.nikkansports.com/general/news/202612140001531.html",
+      "published_at": "2026-12-14",
+      "title_summary": "올해의 한자 발표와 한 글자 압축 전통"
+    },
+    {
+      "source_id": "S30",
+      "author": "야마시타 히데코 (단샤리)",
+      "url": "https://www.waseda.jp/inst/weekly/features/specialissue-kataduke/",
+      "published_at": "",
+      "title_summary": "단샤리: 지금의 나와 맞는 관계로 물건 다시 보기"
+    },
+    {
+      "source_id": "S32",
+      "author": "Russ Harris (ACT)",
+      "url": "https://www.actmindfully.com.au/upimages/powerpoint_for_Russ_Harris_ACT_Intro_2_Day_Workshop_2013.pdf_-_Adobe_Acrobat.pdf",
+      "published_at": "",
+      "title_summary": "수용전념치료: 가치 방향과 전념 행동, 선택점"
+    },
+    {
+      "source_id": "S33",
+      "author": "Emily Nagoski·Amelia Nagoski",
+      "url": "https://perfectsummary.com/books/burnout",
+      "published_at": "2019",
+      "title_summary": "Burnout: 스트레스 반응 사이클 닫기"
+    },
+    {
+      "source_id": "S34",
+      "author": "Dina Bell-Laroche",
+      "url": "https://dinabelllaroche.substack.com/p/learning-to-carry-what-cant-be-fixed",
+      "published_at": "",
+      "title_summary": "애도를 안고 새해로 건너가기"
+    },
+    {
+      "source_id": "S35",
+      "author": "Esther Perel",
+      "url": "https://podcastsdistilled.com/the-knowledge-project/71-esther-perel-cultivating-desire/",
+      "published_at": "",
+      "title_summary": "가까움과 분리 사이의 경계, 신뢰"
+    },
+    {
+      "source_id": "S36",
+      "author": "Rick Rubin",
+      "url": "https://thesmallbook.in/books/the-creative-act.html",
+      "published_at": "2023",
+      "title_summary": "The Creative Act: 주의와 창작"
+    },
+    {
+      "source_id": "S38",
+      "author": "Chen Xinran",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1906199/pdf",
+      "published_at": "2026-08-28",
+      "title_summary": "생성형 AI 글쓰기의 인지 오프로딩 연구"
+    },
+    {
+      "source_id": "S40",
+      "author": "Hal Hershfield",
+      "url": "https://inchli.com/research/goals/your-future-self/",
+      "published_at": "2011",
+      "title_summary": "미래 자아 연속성 연구 리뷰"
+    }
+  ],
+  "methods": [
+    {
+      "method_id": "M01",
+      "name": "월별 대표 사진 12장 + 월별 키워드",
+      "desc": "월마다 대표 사진 한 장과 키워드 하나로 한 해를 먼저 훑습니다.",
+      "source_id": "S04"
+    },
+    {
+      "method_id": "M02",
+      "name": "캘린더·사진첩을 근거로 회고 한 장 완성",
+      "desc": "기억만 쥐어짜지 않고 캘린더와 사진첩을 근거로 회고 한 장을 완성합니다.",
+      "source_id": "S07"
+    },
+    {
+      "method_id": "M03",
+      "name": "마음 영수증: 마음 쓴 곳과 근거 장면",
+      "desc": "올해 마음을 쓴 곳을 항목별로 적고, 각 항목의 근거 장면을 한 줄로 붙입니다.",
+      "source_id": "S05"
+    },
+    {
+      "method_id": "M04",
+      "name": "올해의 장면 5컷",
+      "desc": "한 해를 영화 장면 다섯 개로 골라 월·제목·그때의 고민을 적습니다.",
+      "source_id": "S05"
+    },
+    {
+      "method_id": "M05",
+      "name": "끊긴 일 하나를 주 1회 30분으로 다시 짜기",
+      "desc": "하겠다고 해 놓고 멈춘 일 중 하나만 골라 주 1회 30분 크기로 줄여 다시 시작합니다.",
+      "source_id": "S05"
+    },
+    {
+      "method_id": "M06",
+      "name": "Ikigai 네 축 점검",
+      "desc": "좋아하는 것, 잘하는 것, 세상이 필요로 하는 것, 돈을 벌 수 있는 것으로 점검합니다.",
+      "source_id": "S09"
+    },
+    {
+      "method_id": "M07",
+      "name": "감사 인사 전하기",
+      "desc": "올해 고마웠던 사람에게 감사 인사를 전합니다.",
+      "source_id": "S04"
+    },
+    {
+      "method_id": "M08",
+      "name": "일·관계·자기 돌봄으로 나눠 마음까지 점검",
+      "desc": "성취만 확인하면 자신을 몰아세우기 쉬우니 일·관계·자기 돌봄으로 나눠 마음까지 점검합니다.",
+      "source_id": "S03"
+    },
+    {
+      "method_id": "M09",
+      "name": "예쁜 페이지보다 솔직한 답, 피하는 질문 표시",
+      "desc": "예쁜 페이지보다 솔직한 답이 먼저입니다. 피하고 싶은 질문일수록 표시해 두고 천천히 답합니다.",
+      "source_id": "S10"
+    },
+    {
+      "method_id": "M10",
+      "name": "캘린더 긍정·부정 목록에서 핵심 20% 압축",
+      "desc": "캘린더에서 긍정·부정 경험을 나누고, 핵심 20%만 남겨 패턴을 봅니다.",
+      "source_id": "S22"
+    },
+    {
+      "method_id": "M11",
+      "name": "영역별 목표와 한 해의 주제 한 단어",
+      "desc": "영역별 목표를 점검한 뒤 한 해를 관통하는 주제 한 단어를 고릅니다.",
+      "source_id": "S24"
+    },
+    {
+      "method_id": "M12",
+      "name": "아침에 만날 어려움 미리 그려보기",
+      "desc": "아침에 오늘 만날 어려움과 그때의 태도를 미리 그려봅니다.",
+      "source_id": "S27"
+    },
+    {
+      "method_id": "M13",
+      "name": "단샤리 서랍 하나: 비워서 지금 필요한지만으로 다시 채우기",
+      "desc": "서랍 하나를 비우고 지금의 나에게 필요한 것만으로 다시 채웁니다.",
+      "source_id": "S30"
+    },
+    {
+      "method_id": "M14",
+      "name": "올해의 한 글자 고르기: 장면 10개에서 한 글자로 압축",
+      "desc": "올해의 장면 열 개를 모은 뒤 한 글자로 압축해 봅니다.",
+      "source_id": "S29"
+    },
+    {
+      "method_id": "M15",
+      "name": "미래의 나에게 편지와 답장 쓰기",
+      "desc": "미래의 나에게 편지를 쓰고, 미래의 내가 답장하는 형식으로 이어갑니다.",
+      "source_id": "S40"
+    },
+    {
+      "method_id": "M16",
+      "name": "스트레스 사이클 닫기 의식: 일과 저녁 경계에 몸으로 풀기",
+      "desc": "일과 저녁의 경계에서 몸을 움직여 스트레스 반응을 마무리합니다.",
+      "source_id": "S33"
+    },
+    {
+      "method_id": "M17",
+      "name": "애도 편지 쓰기: 끝난 일에 마무리 의식으로",
+      "desc": "끝난 일이나 관계에 편지를 써서 애도와 마무리의 자리를 만듭니다.",
+      "source_id": "S34"
+    },
+    {
+      "method_id": "M18",
+      "name": "ACT 선택점 점검: 멈추고 알아차리고 가치 방향으로 한 걸음",
+      "desc": "멈추고 알아차린 뒤, 가치 방향으로 할 수 있는 한 걸음을 고릅니다.",
+      "source_id": "S32"
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "ko": "올해 처음으로 해본 일은 무엇인가요?",
+      "en": "What did you do this year that you'd never done before?",
+      "primary_group": "A",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 1
+    },
+    {
+      "n": 4,
+      "ko": "가까운 사람 중 세상을 떠난 사람이 있나요?",
+      "en": "Did anyone close to you die?",
+      "primary_group": "A",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 2
+    },
+    {
+      "n": 5,
+      "ko": "어떤 도시·지역·나라를 방문했나요?",
+      "en": "What cities/states/countries did you visit?",
+      "primary_group": "A",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 3
+    },
+    {
+      "n": 7,
+      "ko": "올해의 어떤 날짜가 기억에 새겨질 것 같나요? 그 이유는 무엇인가요?",
+      "en": "What date(s) from this year will remain etched upon your memory, and why?",
+      "primary_group": "A",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 4
+    },
+    {
+      "n": 21,
+      "ko": "연휴는 어떻게 보내고 있나요?",
+      "en": "How are you spending the holidays?",
+      "primary_group": "A",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 5
+    },
+    {
+      "n": 31,
+      "ko": "생일에는 무엇을 했나요?",
+      "en": "What did you do on your birthday?",
+      "primary_group": "A",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 6
+    },
+    {
+      "n": 8,
+      "ko": "올해 가장 큰 성취는 무엇인가요?",
+      "en": "What was your biggest achievement of the year?",
+      "primary_group": "B",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 7
+    },
+    {
+      "n": 9,
+      "ko": "올해 가장 큰 실패는 무엇인가요?",
+      "en": "What was your biggest failure?",
+      "primary_group": "B",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 8
+    },
+    {
+      "n": 44,
+      "ko": "잘 풀리지 않는데도 계속 붙잡고 있던 일은 무엇인가요?",
+      "en": "",
+      "primary_group": "B",
+      "source_id": "S06",
+      "source_url": "https://www.threads.com/@rooftop.space/post/DhFBUvMkyOB",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 9
+    },
+    {
+      "n": 45,
+      "ko": "내가 틀렸다고 인정한 순간은 언제였나요?",
+      "en": "",
+      "primary_group": "B",
+      "source_id": "S06",
+      "source_url": "https://www.threads.com/@rooftop.space/post/DhFBUvMkyOB",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 10
+    },
+    {
+      "n": 46,
+      "ko": "내년에 그만둘 일 하나를 고른다면 무엇인가요?",
+      "en": "",
+      "primary_group": "B",
+      "source_id": "S06",
+      "source_url": "https://www.threads.com/@rooftop.space/post/DhFBUvMkyOB",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 11
+    },
+    {
+      "n": 49,
+      "ko": "직접 부딪혀 내 것으로 만들었다고 느낀 가장 큰 배움은 무엇인가요?",
+      "en": "",
+      "primary_group": "B",
+      "source_id": "S08",
+      "source_url": "https://www.threads.com/@run.4.financial.freedom/post/DhG8JNKk-kY",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 12
+    },
+    {
+      "n": 61,
+      "ko": "중요한 결정에서 기대한 결과와 실제 결과가 어떻게 달랐고, 그 차이에서 드러난 내 강점은 무엇인가요?",
+      "en": "Where did expected and actual results differ in an important decision, and what strength did that difference reveal?",
+      "primary_group": "B",
+      "source_id": "S15",
+      "source_url": null,
+      "ui_type": "split_textarea",
+      "optional": false,
+      "display_order": 13
+    },
+    {
+      "n": 88,
+      "ko": "AI와 도구에 맡기면서 내 판단이 강해진 부분과, 오히려 약해진 부분은 각각 무엇인가요?",
+      "en": "Where did delegating to AI and tools strengthen my judgment, and where did it weaken it?",
+      "primary_group": "B",
+      "source_id": "S38",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1906199/pdf",
+      "ui_type": "split_textarea",
+      "optional": false,
+      "display_order": 14
+    },
+    {
+      "n": 11,
+      "ko": "아프거나 다친 적이 있나요?",
+      "en": "Did you suffer illness or injury?",
+      "primary_group": "C",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 15
+    },
+    {
+      "n": 18,
+      "ko": "작년 이맘때와 비교하면 더 행복한가요, 더 슬픈가요? 더 말랐나요, 더 쪘나요? 더 부유해졌나요, 더 가난해졌나요?",
+      "en": "Compared to this time last year, are you: happier or sadder? Thinner or fatter? Richer or poorer?",
+      "primary_group": "C",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "split_textarea",
+      "optional": false,
+      "display_order": 16
+    },
+    {
+      "n": 34,
+      "ko": "무엇이 당신을 제정신으로 버티게 해줬나요?",
+      "en": "What kept you sane?",
+      "primary_group": "C",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 17
+    },
+    {
+      "n": 41,
+      "ko": "유용하지는 않았지만 순수하게 즐거웠던 경험이 있었나요?",
+      "en": "",
+      "primary_group": "C",
+      "source_id": "S03",
+      "source_url": "https://www.threads.com/@mindcafe_korea/post/DSKD9jwkm_x",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 18
+    },
+    {
+      "n": 42,
+      "ko": "나에게 맞는 휴식은 어떤 모습이었고, 올해 실제로 누렸나요?",
+      "en": "",
+      "primary_group": "C",
+      "source_id": "S03",
+      "source_url": "https://www.threads.com/@mindcafe_korea/post/DSKD9jwkm_x",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 19
+    },
+    {
+      "n": 43,
+      "ko": "숨을 돌리고 싶을 때 찾아간 공간은 어디였나요?",
+      "en": "",
+      "primary_group": "C",
+      "source_id": "S03",
+      "source_url": "https://www.threads.com/@mindcafe_korea/post/DSKD9jwkm_x",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 20
+    },
+    {
+      "n": 83,
+      "ko": "문제가 끝난 뒤에도 몸에 남아 있던 긴장은 무엇이었고, 그것을 어떻게 풀어냈나요, 혹은 풀지 못했나요?",
+      "en": "What tension stayed in my body after the problem ended, and how did I discharge it, or fail to?",
+      "primary_group": "C",
+      "source_id": "S33",
+      "source_url": "https://perfectsummary.com/books/burnout",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 21
+    },
+    {
+      "n": 13,
+      "ko": "누구의 행동이 축하받을 만했나요?",
+      "en": "Whose behavior merited celebration?",
+      "primary_group": "D",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 22
+    },
+    {
+      "n": 22,
+      "ko": "올해 사랑에 빠졌나요?",
+      "en": "Did you fall in love this year?",
+      "primary_group": "D",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 23
+    },
+    {
+      "n": 37,
+      "ko": "누가 그리웠나요?",
+      "en": "Who did you miss?",
+      "primary_group": "D",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 24
+    },
+    {
+      "n": 38,
+      "ko": "올해 새로 만난 사람 중 가장 좋은 사람은 누구인가요?",
+      "en": "Who was the best new person you met?",
+      "primary_group": "D",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 25
+    },
+    {
+      "n": 47,
+      "ko": "관계가 편안하다고 느낀 조건은 무엇이었나요?",
+      "en": "",
+      "primary_group": "D",
+      "source_id": "S03",
+      "source_url": "https://www.threads.com/@mindcafe_korea/post/DSKD9jwkm_x",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 26
+    },
+    {
+      "n": 48,
+      "ko": "특별히 감사 인사를 전하고 싶은 사람은 누구인가요?",
+      "en": "",
+      "primary_group": "D",
+      "source_id": "S06",
+      "source_url": "https://www.threads.com/@rooftop.space/post/DhFBUvMkyOB",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 27
+    },
+    {
+      "n": 85,
+      "ko": "가까운 관계에서 가까움과 거리 사이의 경계를 다시 정해야 했던 순간은 언제였고, 말하지 못한 필요는 무엇이었나요?",
+      "en": "When did I need to redraw closeness and separateness in a close relationship, and what need went unspoken?",
+      "primary_group": "D",
+      "source_id": "S35",
+      "source_url": "https://podcastsdistilled.com/the-knowledge-project/71-esther-perel-cultivating-desire/",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 28
+    },
+    {
+      "n": 12,
+      "ko": "올해 산 것 중 가장 잘 산 것은 무엇인가요?",
+      "en": "What was the best thing you bought?",
+      "primary_group": "E",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 29
+    },
+    {
+      "n": 16,
+      "ko": "정말, 정말, 정말 신나고 설렜던 일은 무엇인가요?",
+      "en": "What did you get really, really, really excited about?",
+      "primary_group": "E",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 30
+    },
+    {
+      "n": 17,
+      "ko": "언제 들어도 올해가 떠오를 노래는 무엇인가요?",
+      "en": "What song will always remind you of this year?",
+      "primary_group": "E",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 31
+    },
+    {
+      "n": 25,
+      "ko": "읽은 책 중 가장 좋았던 책은 무엇인가요?",
+      "en": "What was the best book you read?",
+      "primary_group": "E",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 32
+    },
+    {
+      "n": 28,
+      "ko": "가장 맛있었던 한 끼는 무엇인가요?",
+      "en": "What was your favorite meal?",
+      "primary_group": "E",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 33
+    },
+    {
+      "n": 70,
+      "ko": "올해 최고의 순간을 소리·냄새·맛 같은 감각으로 기억한다면 무엇이 떠오르나요?",
+      "en": "If I remember this year's best moment through the senses, what sounds, smells, or tastes return?",
+      "primary_group": "E",
+      "source_id": "S17",
+      "source_url": "https://yearcompass.cru.me/",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 34
+    },
+    {
+      "n": 86,
+      "ko": "올해 직접 만들어 내놓은 것 중 가장 나다웠던 것은 무엇인가요?",
+      "en": "Of the things I made and put into the world this year, which felt most like me?",
+      "primary_group": "E",
+      "source_id": "S36",
+      "source_url": "https://thesmallbook.in/books/the-creative-act.html",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 35
+    },
+    {
+      "n": 15,
+      "ko": "돈은 주로 어디에 썼나요?",
+      "en": "Where did most of your money go?",
+      "primary_group": "F",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 36
+    },
+    {
+      "n": 19,
+      "ko": "더 많이 했으면 좋았을 일은 무엇인가요?",
+      "en": "What do you wish you'd done more of?",
+      "primary_group": "F",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 37
+    },
+    {
+      "n": 20,
+      "ko": "덜 했으면 좋았을 일은 무엇인가요?",
+      "en": "What do you wish you'd done less of?",
+      "primary_group": "F",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 38
+    },
+    {
+      "n": 58,
+      "ko": "올해 에너지를 만든 사람·활동·프로젝트와, 에너지를 빼앗은 것은 각각 무엇이었나요?",
+      "en": "What people, activities, or projects created energy this year, and which ones drained it?",
+      "primary_group": "F",
+      "source_id": "S14",
+      "source_url": "https://www.sahilbloom.com/newsletter/the-personal-annual-review",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 39
+    },
+    {
+      "n": 75,
+      "ko": "돈과 시간을 아끼지 않고 쓴 것 중 가장 만족한 선택과, 가장 아까웠던 선택은 무엇인가요?",
+      "en": "Where were you glad to spend money and time, and which spend do you regret most?",
+      "primary_group": "F",
+      "source_id": "S28",
+      "source_url": null,
+      "ui_type": "split_textarea",
+      "optional": false,
+      "display_order": 40
+    },
+    {
+      "n": 76,
+      "ko": "올해 내 주의력을 가장 많이 빼앗은 습관·도구 하나와, 가장 잘 자동화하거나 단순화한 일 하나는 무엇인가요?",
+      "en": "What habit or tool drained your attention most, and what task did you automate or simplify best?",
+      "primary_group": "F",
+      "source_id": "S28",
+      "source_url": null,
+      "ui_type": "split_textarea",
+      "optional": false,
+      "display_order": 41
+    },
+    {
+      "n": 6,
+      "ko": "올해는 없었지만 내년에는 갖고 싶은 것은 무엇인가요?",
+      "en": "What would you like to have next year that you lacked this year?",
+      "primary_group": "G",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 42
+    },
+    {
+      "n": 29,
+      "ko": "원했고, 결국 얻은 것은 무엇인가요?",
+      "en": "What did you want and get?",
+      "primary_group": "G",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 43
+    },
+    {
+      "n": 30,
+      "ko": "원했지만 얻지 못한 것은 무엇인가요?",
+      "en": "What did you want and not get?",
+      "primary_group": "G",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 44
+    },
+    {
+      "n": 50,
+      "ko": "두려움이 없다면 어떤 변화를 원하나요?",
+      "en": "",
+      "primary_group": "G",
+      "source_id": "S03",
+      "source_url": "https://www.threads.com/@mindcafe_korea/post/DSKD9jwkm_x",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 45
+    },
+    {
+      "n": 59,
+      "ko": "두려움 때문에 하지 않은 일은 무엇인가요?",
+      "en": "What did I not do because of fear?",
+      "primary_group": "G",
+      "source_id": "S14",
+      "source_url": "https://www.sahilbloom.com/newsletter/the-personal-annual-review",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 46
+    },
+    {
+      "n": 90,
+      "ko": "5~10년 뒤의 내가 고마워할 올해의 선택은 무엇이고, 미래의 나에게 떠넘긴 것은 무엇인가요?",
+      "en": "What choice this year will my self in five to ten years thank me for, and what did I pass on to them?",
+      "primary_group": "G",
+      "source_id": "S40",
+      "source_url": "https://inchli.com/research/goals/your-future-self/",
+      "ui_type": "split_textarea",
+      "optional": false,
+      "display_order": 47
+    },
+    {
+      "n": 35,
+      "ko": "가장 존경한 유명인·공인은 누구인가요?",
+      "en": "Which celebrity/public figure did you admire the most?",
+      "primary_group": "H",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": true,
+      "display_order": 48
+    },
+    {
+      "n": 39,
+      "ko": "올해 배운 소중한 삶의 교훈은 무엇인가요?",
+      "en": "What valuable life lesson did you learn this year?",
+      "primary_group": "H",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 49
+    },
+    {
+      "n": 60,
+      "ko": "올해 마음을 바꾼 것은 무엇인가요?",
+      "en": "What did I change my mind about this year?",
+      "primary_group": "H",
+      "source_id": "S14",
+      "source_url": "https://www.sahilbloom.com/newsletter/the-personal-annual-review",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 50
+    },
+    {
+      "n": 36,
+      "ko": "가장 마음을 흔든 정치적 이슈는 무엇인가요?",
+      "en": "What political issue stirred you the most?",
+      "primary_group": "H",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": true,
+      "display_order": 51
+    },
+    {
+      "n": 82,
+      "ko": "목표를 이뤘는지와 별개로, 올해 나는 어떤 사람으로 행동했고 어떤 순간에 그 방향에서 멀어졌나요?",
+      "en": "Apart from hitting goals, what kind of person did I act as this year, and when did I drift from that direction?",
+      "primary_group": "H",
+      "source_id": "S32",
+      "source_url": "https://www.actmindfully.com.au/upimages/powerpoint_for_Russ_Harris_ACT_Intro_2_Day_Workshop_2013.pdf_-_Adobe_Acrobat.pdf",
+      "ui_type": "split_textarea",
+      "optional": false,
+      "display_order": 52
+    },
+    {
+      "n": 40,
+      "ko": "올해를 요약하는 인용구는 무엇인가요?",
+      "en": "What is a quote that sums up your year?",
+      "primary_group": "H",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 53
+    },
+    {
+      "n": 72,
+      "ko": "아직 답이 없어도, 내년에도 살아갈 질문은 무엇인가요?",
+      "en": "What question will I keep living with next year, even without an answer yet?",
+      "primary_group": "H",
+      "source_id": "S19",
+      "source_url": "http://www.swans.com/library/art9/xxx100.html",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 54
+    }
+  ]
+};
+      var ACTIVE = DATA.questions.slice();
+      var LIGHT_NUMS = DATA.meta.light_10.slice();
+      var BY_NUM = {};
+      ACTIVE.forEach(function (q) { BY_NUM[q.n] = q; });
+      var GROUP_BY_KEY = {};
+      DATA.groups.forEach(function (g) { GROUP_BY_KEY[g.key] = g; });
+      var SOURCE_BY_ID = {};
+      DATA.sources.forEach(function (s) { SOURCE_BY_ID[s.source_id] = s; });
+
+      var STORAGE_KEY = "year-review-v2";
+      var AUTOSAVE_PREF_KEY = "year-review-v2-autosave";
+      var PREFS_KEY = "year-review-v2-prefs";
+      var prefs = { en: true, view: "group", theme: "light" };
+      try {
+        var savedPrefs = JSON.parse(window.localStorage.getItem(PREFS_KEY) || "null");
+        if (savedPrefs && typeof savedPrefs === "object") {
+          if (typeof savedPrefs.en === "boolean") prefs.en = savedPrefs.en;
+          if (savedPrefs.view === "order" || savedPrefs.view === "group") prefs.view = savedPrefs.view;
+          if (savedPrefs.theme === "dark" || savedPrefs.theme === "light") prefs.theme = savedPrefs.theme;
+        }
+      } catch (e) { /* ignore */ }
+      function savePrefs() {
+        try { window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) { /* ignore */ }
+      }
+      document.documentElement.dataset.theme = prefs.theme;
+      document.title = "2026년, 나를 돌아보는 질문";
+
+      var scope = prefs.view === "order" ? "light" : "all";
+      var answersState = {};
+      var bookmarks = {};
+      var extraAnswers = {};
+      var extraBookmarks = [];
+      var autosave = true;
+      try {
+        if (window.localStorage.getItem(AUTOSAVE_PREF_KEY) === "off") autosave = false;
+      } catch (e) { /* storage unavailable */ }
+
+      function emptyAnswer(q) {
+        if (q.ui_type === "split_textarea" && q.answer_fields) {
+          var obj = {};
+          q.answer_fields.forEach(function (f) { obj[f.key] = ""; });
+          return obj;
+        }
+        return "";
+      }
+      ACTIVE.forEach(function (q) { answersState[q.n] = emptyAnswer(q); });
+      function answerText(q) {
+        var v = answersState[q.n];
+        if (typeof v === "string") return v.trim();
+        if (v && typeof v === "object" && q.answer_fields) {
+          return q.answer_fields.map(function (f) { return (v[f.key] || "").trim(); }).filter(Boolean).join("\n");
+        }
+        return "";
+      }
+      function isAnswered(q) { return answerText(q).length > 0; }
+      function countAnswered(list) { return list.filter(isAnswered).length; }
+      function bookmarkList() {
+        return Object.keys(bookmarks).filter(function (n) { return bookmarks[n]; }).map(Number).sort(function (a, b) { return a - b; });
+      }
+      function allBookmarkList() {
+        var seen = {};
+        extraBookmarks.concat(bookmarkList()).forEach(function (n) { seen[n] = true; });
+        return Object.keys(seen).map(Number).sort(function (a, b) { return a - b; });
+      }
+      function scopeQuestions() {
+        if (scope === "light") return LIGHT_NUMS.map(function (n) { return BY_NUM[n]; });
+        return ACTIVE.slice();
+      }
+      function groupQuestions(key) {
+        return ACTIVE.filter(function (q) { return q.primary_group === key; });
+      }
+
+      var saveTimer = null;
+      function setSaveState(msg) { document.getElementById("saveState").textContent = msg || ""; }
+      function mergedAnswers() {
+        var out = {};
+        Object.keys(extraAnswers).forEach(function (k) { out[k] = extraAnswers[k]; });
+        Object.keys(answersState).forEach(function (k) { out[k] = answersState[k]; });
+        return out;
+      }
+      function persistNow() {
+        if (!autosave) return;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            version: 2,
+            saved_at: new Date().toISOString(),
+            answers: mergedAnswers(),
+            bookmarks: allBookmarkList()
+          }));
+          setSaveState("이 기기에 자동 저장됨 · " + new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }));
+        } catch (e) {
+          setSaveState("자동 저장에 실패했어요. 이어쓰기 파일로 보관해 주세요.");
+        }
+      }
+      function scheduleSave() {
+        if (!autosave) { setSaveState("자동 저장이 꺼져 있어요. 새로고침하면 작성 내용이 사라집니다."); return; }
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(persistNow, 300);
+      }
+      function applyLoadedData(data) {
+        if (!data || typeof data !== "object") return false;
+        var srcAnswers = data.answers;
+        if (!srcAnswers || typeof srcAnswers !== "object" || Array.isArray(srcAnswers)) return false;
+        var srcBookmarks = data.bookmarks == null ? [] : data.bookmarks;
+        if (!Array.isArray(srcBookmarks)) return false;
+        extraAnswers = {};
+        Object.keys(srcAnswers).forEach(function (k) {
+          if (!BY_NUM[Number(k)]) extraAnswers[k] = srcAnswers[k];
+        });
+        ACTIVE.forEach(function (q) {
+          var v = srcAnswers[q.n] != null ? srcAnswers[q.n] : srcAnswers[String(q.n)];
+          if (q.ui_type === "split_textarea" && q.answer_fields) {
+            var obj = emptyAnswer(q);
+            if (v && typeof v === "object") {
+              q.answer_fields.forEach(function (f) {
+                if (typeof v[f.key] === "string") obj[f.key] = v[f.key];
+              });
+            } else if (typeof v === "string" && v) {
+              obj[q.answer_fields[0].key] = v;
+            }
+            answersState[q.n] = obj;
+          } else if (v && typeof v === "object") {
+            answersState[q.n] = Object.keys(v).map(function (k) { return typeof v[k] === "string" ? v[k] : ""; }).filter(Boolean).join("\n");
+          } else {
+            answersState[q.n] = typeof v === "string" ? v : "";
+          }
+        });
+        bookmarks = {};
+        extraBookmarks = [];
+        srcBookmarks.forEach(function (n) {
+          var num = Number(n);
+          if (!isFinite(num)) return;
+          if (BY_NUM[num]) bookmarks[num] = true;
+          else if (extraBookmarks.indexOf(num) === -1) extraBookmarks.push(num);
+        });
+        return true;
+      }
+      function restoreFromStorage() {
+        if (!autosave) { setSaveState("자동 저장이 꺼져 있어요. 새로고침하면 작성 내용이 사라집니다."); return; }
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) { setSaveState("이 기기에 자동 저장 켜짐"); return; }
+          if (applyLoadedData(JSON.parse(raw))) setSaveState("이 기기에 저장된 작성 내용을 복원했어요.");
+        } catch (e) { /* corrupted storage: start fresh */ }
+      }
+
+      function el(tag, cls, text) {
+        var node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text != null) node.textContent = text;
+        return node;
+      }
+      var toastTimer = null;
+      function showToast(msg) {
+        var toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3400);
+      }
+      var confirmCallback = null;
+      function askConfirm(title, text, okLabel, onOk) {
+        document.getElementById("confirmTitle").textContent = title;
+        document.getElementById("confirmText").textContent = text;
+        document.getElementById("confirmOk").textContent = okLabel || "확인";
+        confirmCallback = onOk;
+        document.getElementById("confirmBackdrop").hidden = false;
+        document.getElementById("confirmCancel").focus();
+      }
+      function closeConfirm() {
+        document.getElementById("confirmBackdrop").hidden = true;
+        confirmCallback = null;
+      }
+      document.getElementById("confirmCancel").addEventListener("click", closeConfirm);
+      document.getElementById("confirmOk").addEventListener("click", function () {
+        var cb = confirmCallback;
+        closeConfirm();
+        if (cb) cb();
+      });
+      document.getElementById("confirmBackdrop").addEventListener("click", function (e) {
+        if (e.target === this) closeConfirm();
+      });
+
+      document.getElementById("methodsDesc").textContent =
+        "질문에 바로 답하기 막막할 때, 아래 방법 중 하나로 한 해를 먼저 훑어 보세요. " +
+        "잠시 건너뛰고 싶은 질문은 카드 아래 버튼으로 보류함에 넣어 둘 수 있습니다.";
+
+      var items = {};
+      var textareas = {};
+      var bookmarkBtns = {};
+      var infoBtns = {};
+      var infoPopovers = {};
+      function autoGrow(ta) {
+        ta.style.height = "auto";
+        ta.style.height = Math.max(52, ta.scrollHeight || 52) + "px";
+      }
+      function refreshCard(q) {
+        items[q.n].classList.toggle("answered", isAnswered(q));
+        bookmarkBtns[q.n].setAttribute("aria-pressed", bookmarks[q.n] ? "true" : "false");
+        bookmarkBtns[q.n].textContent = bookmarks[q.n] ? "보류함에 있음" : "잠시 건너뛰기";
+      }
+      function syncInputsFromState() {
+        ACTIVE.forEach(function (q) {
+          var tas = textareas[q.n] || [];
+          if (q.ui_type === "split_textarea" && q.answer_fields) {
+            q.answer_fields.forEach(function (f, i) {
+              if (tas[i]) { tas[i].value = answersState[q.n][f.key] || ""; autoGrow(tas[i]); }
+            });
+          } else if (tas[0]) {
+            tas[0].value = answersState[q.n] || "";
+            autoGrow(tas[0]);
+          }
+          refreshCard(q);
+        });
+      }
+      function closeInfoPopovers(except) {
+        Object.keys(infoPopovers).forEach(function (n) {
+          if (Number(n) === except) return;
+          infoPopovers[n].hidden = true;
+          infoBtns[n].setAttribute("aria-expanded", "false");
+        });
+      }
+      function buildQuestion(q) {
+        var li = el("li", "q");
+        li.id = "q" + q.n;
+        li.dataset.group = q.primary_group;
+        var head = el("div", "q-head");
+        var numEl = el("span", "q-num", String(q.n));
+        numEl.appendChild(el("span", "q-check", "✓"));
+        numEl.setAttribute("aria-label", q.n + "번 질문");
+        head.appendChild(numEl);
+        var body = el("div", "q-body");
+        body.appendChild(el("p", "q-text", q.ko));
+        if (q.en) body.appendChild(el("p", "q-en", q.en));
+        if (q.optional) {
+          var tags = el("div", "q-tags");
+          tags.appendChild(el("span", "q-tag optional", "선택 질문"));
+          body.appendChild(tags);
+        }
+        var actions = el("div", "q-actions");
+        var bm = el("button", "bookmark-btn", "잠시 건너뛰기");
+        bm.type = "button";
+        bm.setAttribute("aria-pressed", "false");
+        bm.setAttribute("aria-label", q.n + "번 질문을 잠시 건너뛰어 보류함에 넣기");
+        bm.addEventListener("click", function () {
+          if (bookmarks[q.n]) delete bookmarks[q.n]; else bookmarks[q.n] = true;
+          refreshCard(q);
+          updateProgress();
+          applyFilter();
+          scheduleSave();
+          showToast(bookmarks[q.n] ? "보류함에 넣었어요. 천천히 답해도 괜찮습니다." : "보류함에서 꺼냈어요.");
+        });
+        actions.appendChild(bm);
+        bookmarkBtns[q.n] = bm;
+        var info = el("button", "info-btn", "ⓘ");
+        info.type = "button";
+        info.setAttribute("aria-label", q.n + "번 질문 출처와 설명 보기");
+        info.setAttribute("aria-expanded", "false");
+        info.setAttribute("aria-controls", "info-" + q.n);
+        actions.appendChild(info);
+        infoBtns[q.n] = info;
+        body.appendChild(actions);
+
+        var pop = el("div", "info-popover");
+        pop.id = "info-" + q.n;
+        pop.hidden = true;
+        var group = GROUP_BY_KEY[q.primary_group];
+        pop.appendChild(el("p", null, group.chapter + " · " + group.desc));
+        var source = SOURCE_BY_ID[q.source_id];
+        if (source) {
+          pop.appendChild(el("p", null, "출처: " + source.author + " — " + source.title_summary));
+          if (source.url) {
+            var a = el("a", null, "원문 열기");
+            a.href = source.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            pop.appendChild(a);
+          }
+        }
+        infoPopovers[q.n] = pop;
+        info.addEventListener("click", function () {
+          var willOpen = pop.hidden;
+          closeInfoPopovers(q.n);
+          pop.hidden = !willOpen;
+          info.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        });
+        body.appendChild(pop);
+        head.appendChild(body);
+        li.appendChild(head);
+
+        textareas[q.n] = [];
+        if (q.ui_type === "split_textarea" && q.answer_fields) {
+          var wrap = el("div", "split-fields");
+          q.answer_fields.forEach(function (f) {
+            var field = el("div", "split-field");
+            var label = el("label", null, f.label);
+            label.htmlFor = "q" + q.n + "-" + f.key;
+            field.appendChild(label);
+            var ta = document.createElement("textarea");
+            ta.id = "q" + q.n + "-" + f.key;
+            ta.rows = 1;
+            ta.placeholder = "짧게 적어 보세요";
+            ta.setAttribute("aria-label", q.n + "번 질문 답 (" + f.label + ")");
+            ta.addEventListener("input", function () {
+              answersState[q.n][f.key] = ta.value;
+              autoGrow(ta);
+              refreshCard(q);
+              updateProgress();
+              if (filterState.status === "unanswered" || filterState.status === "answered") applyFilter();
+              scheduleSave();
+            });
+            field.appendChild(ta);
+            wrap.appendChild(field);
+            textareas[q.n].push(ta);
+          });
+          li.appendChild(wrap);
+        } else {
+          var ta2 = document.createElement("textarea");
+          ta2.rows = 1;
+          ta2.placeholder = "답을 적어 보세요";
+          ta2.setAttribute("aria-label", q.n + "번 질문 답: " + q.ko);
+          ta2.addEventListener("input", function () {
+            answersState[q.n] = ta2.value;
+            autoGrow(ta2);
+            refreshCard(q);
+            updateProgress();
+            if (filterState.status === "unanswered" || filterState.status === "answered") applyFilter();
+            scheduleSave();
+          });
+          li.appendChild(ta2);
+          textareas[q.n].push(ta2);
+        }
+        items[q.n] = li;
+        return li;
+      }
+      ACTIVE.forEach(buildQuestion);
+
+      var questionArea = document.getElementById("questionArea");
+      var filterState = { status: "all", query: "" };
+      function renderScope() {
+        prefs.view = scope === "light" ? "order" : "group";
+        savePrefs();
+        document.getElementById("scopeLightBtn").setAttribute("aria-pressed", scope === "light" ? "true" : "false");
+        document.getElementById("scopeAllBtn").setAttribute("aria-pressed", scope === "all" ? "true" : "false");
+        questionArea.innerHTML = "";
+        if (scope === "light") {
+          var section = el("section", "group-section");
+          section.dataset.group = "light";
+          var head = el("div", "group-head");
+          var titles = el("div");
+          titles.appendChild(el("h2", null, "가볍게 10문항"));
+          titles.appendChild(el("p", "group-desc", "부담 없이 시작하기 좋은 질문만 골랐습니다."));
+          head.appendChild(titles);
+          var gc = el("span", "group-count", "");
+          gc.dataset.groupCount = "light";
+          head.appendChild(gc);
+          section.appendChild(head);
+          var list = el("ol", "q-list");
+          LIGHT_NUMS.forEach(function (n) { list.appendChild(items[n]); });
+          section.appendChild(list);
+          questionArea.appendChild(section);
+        } else {
+          DATA.groups.forEach(function (g, idx) {
+            var section = el("section", "group-section");
+            section.dataset.group = g.key;
+            var head = el("div", "group-head");
+            var titles = el("div");
+            titles.appendChild(el("h2", null, (idx + 1) + "장 · " + g.chapter));
+            titles.appendChild(el("p", "group-desc", g.desc));
+            head.appendChild(titles);
+            var gc = el("span", "group-count", "");
+            gc.dataset.groupCount = g.key;
+            head.appendChild(gc);
+            section.appendChild(head);
+            var list = el("ol", "q-list");
+            groupQuestions(g.key).forEach(function (q) { list.appendChild(items[q.n]); });
+            section.appendChild(list);
+            questionArea.appendChild(section);
+          });
+        }
+        updateProgress();
+        applyFilter();
+      }
+      document.getElementById("scopeLightBtn").addEventListener("click", function () {
+        exitFocus(false);
+        scope = "light";
+        renderScope();
+      });
+      document.getElementById("scopeAllBtn").addEventListener("click", function () {
+        exitFocus(false);
+        scope = "all";
+        renderScope();
+      });
+
+      var statusChips = Array.prototype.slice.call(document.querySelectorAll("#statusFilters .chip"));
+      statusChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          filterState.status = chip.dataset.status;
+          statusChips.forEach(function (c) {
+            c.setAttribute("aria-pressed", c.dataset.status === filterState.status ? "true" : "false");
+          });
+          applyFilter();
+        });
+      });
+      document.getElementById("searchInput").addEventListener("input", function () {
+        filterState.query = this.value.trim().toLowerCase();
+        applyFilter();
+      });
+      function matchesFilter(q) {
+        if (scope === "light" && LIGHT_NUMS.indexOf(q.n) === -1) return false;
+        if (filterState.status === "unanswered" && isAnswered(q)) return false;
+        if (filterState.status === "answered" && !isAnswered(q)) return false;
+        if (filterState.status === "bookmarked" && !bookmarks[q.n]) return false;
+        if (filterState.query) {
+          var group = GROUP_BY_KEY[q.primary_group];
+          var hay = (q.n + " " + q.ko + " " + (q.en || "") + " " + group.chapter + " " + group.label).toLowerCase();
+          if (hay.indexOf(filterState.query) === -1) return false;
+        }
+        return true;
+      }
+      function applyFilter() {
+        var visible = 0;
+        ACTIVE.forEach(function (q) {
+          var show = matchesFilter(q);
+          items[q.n].classList.toggle("hidden", !show);
+          if (show) visible++;
+        });
+        questionArea.querySelectorAll(".group-section").forEach(function (section) {
+          var anyVisible = false;
+          section.querySelectorAll(".q").forEach(function (li) {
+            if (!li.classList.contains("hidden")) anyVisible = true;
+          });
+          section.classList.toggle("hidden", !anyVisible);
+        });
+        document.getElementById("emptyState").hidden = visible !== 0;
+        var labels = { all: "전체", unanswered: "미답변", bookmarked: "보류함", answered: "답변 완료" };
+        var parts = [];
+        if (filterState.status !== "all") parts.push(labels[filterState.status]);
+        if (filterState.query) parts.push("\"" + filterState.query + "\" 검색");
+        document.getElementById("filterNote").textContent = parts.length
+          ? parts.join(" · ") + " — " + visible + "개 표시 중"
+          : (scope === "light" ? "가볍게 10문항을 보고 있습니다." : "전체 " + ACTIVE.length + "문항을 챕터별로 보고 있습니다.");
+        document.getElementById("filterResetBtn").hidden = parts.length === 0;
+        document.getElementById("emptyStateText").textContent =
+          "조건에 맞는 질문이 없습니다. (" + (parts.join(" · ") || "필터 없음") + ")";
+      }
+      function clearFilters() {
+        filterState.status = "all";
+        filterState.query = "";
+        document.getElementById("searchInput").value = "";
+        statusChips.forEach(function (c) {
+          c.setAttribute("aria-pressed", c.dataset.status === "all" ? "true" : "false");
+        });
+        applyFilter();
+      }
+      document.getElementById("filterResetBtn").addEventListener("click", clearFilters);
+      document.getElementById("emptyResetBtn").addEventListener("click", clearFilters);
+
+      function updateProgress() {
+        var done = countAnswered(ACTIVE);
+        var scoped = scopeQuestions();
+        document.getElementById("doneCount").textContent = done;
+        document.getElementById("doneOf").textContent = " / " + ACTIVE.length + "개 답했어요";
+        document.getElementById("scopeCount").textContent =
+          (scope === "light" ? "가볍게 " : "전체 ") + countAnswered(scoped) + " / " + scoped.length;
+        document.getElementById("bookmarkCount").textContent = "보류함 " + bookmarkList().length + "개";
+        document.getElementById("progressFill").style.width = (done / ACTIVE.length * 100) + "%";
+        document.getElementById("countAll").textContent = scoped.length;
+        document.getElementById("countUnanswered").textContent = scoped.filter(function (q) { return !isAnswered(q); }).length;
+        document.getElementById("countBookmarked").textContent = scoped.filter(function (q) { return bookmarks[q.n]; }).length;
+        document.getElementById("countAnswered").textContent = countAnswered(scoped);
+        document.querySelectorAll("[data-group-count]").forEach(function (node) {
+          var list = node.dataset.groupCount === "light" ? scopeQuestions() : groupQuestions(node.dataset.groupCount);
+          node.textContent = countAnswered(list) + " / " + list.length + " 답변";
+        });
+      }
+
+      var methodList = document.getElementById("methodList");
+      DATA.methods.forEach(function (m) {
+        var li = el("li");
+        var body = el("div");
+        body.appendChild(el("h3", null, m.name));
+        body.appendChild(el("p", null, m.desc));
+        li.appendChild(body);
+        methodList.appendChild(li);
+      });
+
+      function scrollToQuestion(q) {
+        if (!matchesFilter(q)) clearFilters();
+        var li = items[q.n];
+        li.classList.remove("flash");
+        void li.offsetWidth;
+        li.classList.add("flash");
+        li.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(function () {
+          var tas = textareas[q.n];
+          if (tas && tas[0]) tas[0].focus({ preventScroll: true });
+        }, 350);
+      }
+      function firstUnanswered() {
+        var scoped = scopeQuestions();
+        return scoped.filter(function (q) { return !isAnswered(q); })[0] || scoped[0];
+      }
+      document.getElementById("continueBtn").addEventListener("click", function () {
+        var q = firstUnanswered();
+        if (isAnswered(q)) { showToast("전부 답하셨어요."); return; }
+        scrollToQuestion(q);
+      });
+      document.getElementById("nextUnansweredBtn").addEventListener("click", function () {
+        var unanswered = scopeQuestions().filter(function (q) { return !isAnswered(q); });
+        if (!unanswered.length) { showToast("전부 답하셨어요."); return; }
+        var current = window.scrollY + 200;
+        var next = unanswered.filter(function (q) {
+          return items[q.n].getBoundingClientRect().top + window.scrollY > current;
+        })[0] || unanswered[0];
+        scrollToQuestion(next);
+      });
+      document.getElementById("randomBtn").addEventListener("click", function () {
+        var scoped = scopeQuestions();
+        var unanswered = scoped.filter(function (q) { return !isAnswered(q); });
+        var pool = unanswered.length ? unanswered : scoped;
+        var pick = pool[Math.floor(Math.random() * pool.length)];
+        scrollToQuestion(pick);
+        showToast(pick.n + "번 질문을 뽑았어요" + (unanswered.length === 0 ? " (전부 답하셨네요)" : ""));
+      });
+
+      /* ---------- settings drawer ---------- */
+      var drawer = document.getElementById("settingsDrawer");
+      var drawerBackdrop = document.getElementById("drawerBackdrop");
+      function openDrawer() {
+        drawer.hidden = false;
+        drawerBackdrop.hidden = false;
+        document.getElementById("settingsCloseBtn").focus();
+      }
+      function closeDrawer() {
+        drawer.hidden = true;
+        drawerBackdrop.hidden = true;
+      }
+      document.getElementById("settingsOpenBtn").addEventListener("click", openDrawer);
+      document.getElementById("settingsCloseBtn").addEventListener("click", closeDrawer);
+      drawerBackdrop.addEventListener("click", closeDrawer);
+
+      /* ---------- focus mode ---------- */
+      var focusOverlay = document.getElementById("focusOverlay");
+      var focusSlot = document.getElementById("focusCardSlot");
+      var focusSequence = [];
+      var focusIndex = 0;
+      var focusPlaceholder = null;
+      var focusQuestion = null;
+      function restoreFocusCard() {
+        if (focusQuestion && focusPlaceholder && focusPlaceholder.parentNode) {
+          focusPlaceholder.parentNode.replaceChild(items[focusQuestion.n], focusPlaceholder);
+        }
+        focusPlaceholder = null;
+        focusQuestion = null;
+      }
+      function showFocusCard() {
+        restoreFocusCard();
+        focusQuestion = focusSequence[focusIndex];
+        var li = items[focusQuestion.n];
+        focusPlaceholder = el("li", "q focus-placeholder");
+        focusPlaceholder.hidden = true;
+        if (li.parentNode) li.parentNode.replaceChild(focusPlaceholder, li);
+        focusSlot.innerHTML = "";
+        focusSlot.appendChild(li);
+        li.classList.remove("hidden");
+        document.getElementById("focusCount").textContent = (focusIndex + 1) + " / " + focusSequence.length;
+        document.getElementById("focusProgressFill").style.width = ((focusIndex + 1) / focusSequence.length * 100) + "%";
+        document.getElementById("focusPrevBtn").disabled = focusIndex === 0;
+        document.getElementById("focusNextBtn").textContent = focusIndex === focusSequence.length - 1 ? "마치기" : "다음";
+        syncInputsFromState();
+      }
+      function enterFocus(startQuestion) {
+        focusSequence = scopeQuestions();
+        focusIndex = Math.max(0, focusSequence.indexOf(startQuestion || firstUnanswered()));
+        focusOverlay.hidden = false;
+        document.body.classList.add("focus-open");
+        showFocusCard();
+        var tas = textareas[focusQuestion.n];
+        if (tas && tas[0]) tas[0].focus({ preventScroll: true });
+      }
+      function exitFocus(announce) {
+        if (focusOverlay.hidden) return;
+        restoreFocusCard();
+        focusOverlay.hidden = true;
+        document.body.classList.remove("focus-open");
+        applyFilter();
+        if (announce) showToast("목록으로 돌아왔어요.");
+      }
+      document.getElementById("focusStartBtn").addEventListener("click", function () { enterFocus(firstUnanswered()); });
+      document.getElementById("focusCloseBtn").addEventListener("click", function () { exitFocus(true); });
+      document.getElementById("focusPrevBtn").addEventListener("click", function () {
+        if (focusIndex > 0) { focusIndex--; showFocusCard(); }
+      });
+      document.getElementById("focusNextBtn").addEventListener("click", function () {
+        if (focusIndex < focusSequence.length - 1) { focusIndex++; showFocusCard(); }
+        else exitFocus(true);
+      });
+      document.getElementById("focusSkipBtn").addEventListener("click", function () {
+        if (focusQuestion) {
+          bookmarks[focusQuestion.n] = true;
+          refreshCard(focusQuestion);
+          updateProgress();
+          scheduleSave();
+        }
+        if (focusIndex < focusSequence.length - 1) { focusIndex++; showFocusCard(); }
+        else exitFocus(true);
+      });
+
+      /* ---------- toggles ---------- */
+      var enToggle = document.getElementById("enToggle");
+      enToggle.setAttribute("aria-checked", prefs.en ? "true" : "false");
+      document.body.classList.toggle("hide-en", !prefs.en);
+      enToggle.addEventListener("click", function () {
+        prefs.en = !prefs.en;
+        enToggle.setAttribute("aria-checked", prefs.en ? "true" : "false");
+        document.body.classList.toggle("hide-en", !prefs.en);
+        savePrefs();
+      });
+      var themeToggle = document.getElementById("themeToggle");
+      themeToggle.setAttribute("aria-checked", prefs.theme === "dark" ? "true" : "false");
+      themeToggle.addEventListener("click", function () {
+        prefs.theme = prefs.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = prefs.theme;
+        themeToggle.setAttribute("aria-checked", prefs.theme === "dark" ? "true" : "false");
+        savePrefs();
+      });
+      var exportEnToggle = document.getElementById("exportEnToggle");
+      exportEnToggle.addEventListener("click", function () {
+        var on = exportEnToggle.getAttribute("aria-checked") === "true";
+        exportEnToggle.setAttribute("aria-checked", on ? "false" : "true");
+      });
+      var autosaveToggle = document.getElementById("autosaveToggle");
+      autosaveToggle.setAttribute("aria-checked", autosave ? "true" : "false");
+      function setAutosave(on, deleteStored) {
+        autosave = on;
+        autosaveToggle.setAttribute("aria-checked", autosave ? "true" : "false");
+        try {
+          window.localStorage.setItem(AUTOSAVE_PREF_KEY, autosave ? "on" : "off");
+          if (!autosave && deleteStored) window.localStorage.removeItem(STORAGE_KEY);
+        } catch (e) { /* storage unavailable */ }
+        if (autosave) {
+          persistNow();
+          showToast("자동 저장을 켰어요. 이 기기의 브라우저에만 저장됩니다.");
+        } else {
+          clearTimeout(saveTimer);
+          setSaveState("자동 저장이 꺼져 있어요. 새로고침하면 작성 내용이 사라집니다.");
+          showToast(deleteStored
+            ? "자동 저장을 끄고, 이 기기에 저장돼 있던 작성 내용을 삭제했어요."
+            : "자동 저장을 중단했어요. 이미 저장된 내용은 그대로 남아 있습니다.");
+        }
+      }
+      autosaveToggle.addEventListener("click", function () {
+        if (!autosave) { setAutosave(true, false); return; }
+        document.getElementById("autosaveBackdrop").hidden = false;
+        document.getElementById("autosaveCancel").focus();
+      });
+      document.getElementById("autosaveCancel").addEventListener("click", function () {
+        document.getElementById("autosaveBackdrop").hidden = true;
+      });
+      document.getElementById("autosaveStopOnly").addEventListener("click", function () {
+        document.getElementById("autosaveBackdrop").hidden = true;
+        setAutosave(false, false);
+      });
+      document.getElementById("autosaveStopDelete").addEventListener("click", function () {
+        document.getElementById("autosaveBackdrop").hidden = true;
+        setAutosave(false, true);
+      });
+      document.getElementById("autosaveBackdrop").addEventListener("click", function (e) {
+        if (e.target === this) this.hidden = true;
+      });
+
+      /* ---------- export ---------- */
+      function splitLabel(f) { return f.label.split(" — ")[0]; }
+      function answerMarkdown(q) {
+        var v = answersState[q.n];
+        if (q.ui_type === "split_textarea" && q.answer_fields && v && typeof v === "object") {
+          var lines = q.answer_fields
+            .filter(function (f) { return (v[f.key] || "").trim(); })
+            .map(function (f) { return "- " + splitLabel(f) + ": " + v[f.key].trim(); });
+          return lines.length ? lines.join("\n") : "(아직 답하지 않음)";
+        }
+        var text = typeof v === "string" ? v.trim() : "";
+        return text || "(아직 답하지 않음)";
+      }
+      function questionMarkdown(q, includeEn, heading) {
+        var lines = [heading + " " + q.n + ". " + q.ko, ""];
+        if (includeEn && q.en) lines.push("> " + q.en, "");
+        if (bookmarks[q.n]) lines.push("[보류함: 잠시 건너뛴 질문]", "");
+        lines.push(answerMarkdown(q), "");
+        return lines;
+      }
+      function buildMarkdown() {
+        var now = new Date();
+        var order = document.getElementById("exportOrder").value;
+        var includeEn = exportEnToggle.getAttribute("aria-checked") === "true";
+        var lines = [];
+        lines.push("# 2026년, 나를 돌아보는 질문");
+        lines.push("");
+        lines.push("- 작성일: " + now.toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" }));
+        lines.push("- 답변 수: " + countAnswered(ACTIVE) + " / 54");
+        lines.push("- 보류함: " + bookmarkList().length + "개" +
+          (bookmarkList().length ? " (" + bookmarkList().join(", ") + "번)" : ""));
+        lines.push("");
+        if (order === "group") {
+          DATA.groups.forEach(function (g, idx) {
+            lines.push("## " + (idx + 1) + "장 · " + g.chapter);
+            lines.push("");
+            groupQuestions(g.key).forEach(function (q) {
+              lines = lines.concat(questionMarkdown(q, includeEn, "###"));
+            });
+          });
+        } else {
+          ACTIVE.slice().sort(function (a, b) { return a.n - b.n; }).forEach(function (q) {
+            lines = lines.concat(questionMarkdown(q, includeEn, "##"));
+          });
+        }
+        return lines.join("\n");
+      }
+      function downloadBlob(content, type, filename, toastMsg) {
+        var blob = new Blob([content], { type: type });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        if (toastMsg) showToast(toastMsg);
+      }
+      document.querySelectorAll('[data-action="copy"]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = buildMarkdown();
+          var done = countAnswered(ACTIVE);
+          function ok() {
+            showToast(done > 0
+              ? "질문과 답 " + done + "개를 복사했어요. 메모 앱이나 문서에 붙여넣어 보관하세요."
+              : "질문 전체를 복사했어요. 아직 적은 답은 없습니다.");
+          }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); ok(); }
+            catch (e) { showToast("복사에 실패했어요. 노트 파일(.md)로 저장을 이용해 주세요."); }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(ok, fallback);
+          } else fallback();
+        });
+      });
+      document.querySelectorAll('[data-action="download"]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          downloadBlob(buildMarkdown(), "text/markdown;charset=utf-8",
+            "2026년-나를-돌아보는-질문-54.md", "노트 파일(.md)을 저장했어요.");
+        });
+      });
+      function buildBackup() {
+        return {
+          version: 2,
+          exported_at: new Date().toISOString(),
+          answers: mergedAnswers(),
+          bookmarks: allBookmarkList()
+        };
+      }
+      document.querySelectorAll('[data-action="json-download"]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var stamp = new Date().toISOString().slice(0, 10);
+          downloadBlob(JSON.stringify(buildBackup(), null, 2), "application/json;charset=utf-8",
+            "2026년-회고-이어쓰기-" + stamp + ".json", "이어쓰기 파일(.json)을 저장했어요.");
+        });
+      });
+      var jsonFile = document.getElementById("jsonFile");
+      document.querySelectorAll('[data-action="json-import"]').forEach(function (btn) {
+        btn.addEventListener("click", function () { jsonFile.click(); });
+      });
+      jsonFile.addEventListener("change", function () {
+        var file = jsonFile.files && jsonFile.files[0];
+        jsonFile.value = "";
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var data;
+          try { data = JSON.parse(String(reader.result)); }
+          catch (e) { showToast("이어쓰기 파일을 읽지 못했어요. 파일이 맞는지 확인해 주세요."); return; }
+          if (!data || typeof data !== "object" || Array.isArray(data) ||
+              !data.answers || typeof data.answers !== "object" || Array.isArray(data.answers) ||
+              (data.bookmarks != null && !Array.isArray(data.bookmarks))) {
+            showToast("이어쓰기 파일 형식이 아니에요.");
+            return;
+          }
+          function applyImport() {
+            exitFocus(false);
+            if (applyLoadedData(data)) {
+              syncInputsFromState();
+              updateProgress();
+              applyFilter();
+              scheduleSave();
+              showToast("이어쓰기 파일을 열었어요. 답변 " + countAnswered(ACTIVE) +
+                "개, 보류함 " + bookmarkList().length + "개가 복원됐습니다.");
+            } else showToast("이어쓰기 파일 형식이 아니에요.");
+          }
+          if (countAnswered(ACTIVE) > 0 || bookmarkList().length > 0) {
+            askConfirm("이어쓰기 파일로 덮어쓸까요?",
+              "지금 작성한 답변과 보류함이 불러온 내용으로 교체됩니다. 되돌릴 수 없으니, 필요하면 먼저 이어쓰기 파일을 저장해 두세요.",
+              "덮어쓰기", applyImport);
+          } else applyImport();
+        };
+        reader.onerror = function () { showToast("파일을 읽지 못했어요."); };
+        reader.readAsText(file);
+      });
+      document.querySelectorAll('[data-action="reset"]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          askConfirm("작성 내용을 초기화할까요?",
+            "답변과 보류함이 모두 지워지고, 이 기기에 자동 저장된 내용도 삭제됩니다. 되돌릴 수 없으니, 필요하면 먼저 이어쓰기 파일을 저장해 두세요.",
+            "초기화", function () {
+              exitFocus(false);
+              ACTIVE.forEach(function (q) { answersState[q.n] = emptyAnswer(q); });
+              bookmarks = {};
+              extraAnswers = {};
+              extraBookmarks = [];
+              try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+              syncInputsFromState();
+              updateProgress();
+              applyFilter();
+              setSaveState(autosave ? "이 기기에 자동 저장 켜짐" : "자동 저장이 꺼져 있어요.");
+              showToast("작성 내용을 초기화했어요.");
+            });
+        });
+      });
+
+      function sizeForPrint() {
+        ACTIVE.forEach(function (q) { (textareas[q.n] || []).forEach(autoGrow); });
+      }
+      window.addEventListener("beforeprint", sizeForPrint);
+      document.querySelectorAll('[data-action="print"]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          exitFocus(false);
+          closeDrawer();
+          sizeForPrint();
+          document.body.classList.add("print-preview");
+          document.getElementById("printBanner").hidden = false;
+          window.scrollTo({ top: 0, behavior: "instant" });
+        });
+      });
+      document.getElementById("printNow").addEventListener("click", function () {
+        sizeForPrint();
+        window.print();
+      });
+      var printAnsweredToggle = document.getElementById("printAnsweredToggle");
+      printAnsweredToggle.addEventListener("click", function () {
+        var on = printAnsweredToggle.getAttribute("aria-checked") === "true";
+        printAnsweredToggle.setAttribute("aria-checked", on ? "false" : "true");
+        document.body.classList.toggle("print-answered-only", !on);
+        sizeForPrint();
+      });
+      document.getElementById("printClose").addEventListener("click", function () {
+        document.body.classList.remove("print-preview");
+        document.getElementById("printBanner").hidden = true;
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        closeInfoPopovers(-1);
+        closeDrawer();
+        exitFocus(false);
+      });
+
+      renderScope();
+      restoreFromStorage();
+      syncInputsFromState();
+      updateProgress();
+      applyFilter();
+
+      var toolbarEl = document.querySelector(".toolbar");
+      function syncToolbarHeight() {
+        document.documentElement.style.setProperty("--toolbar-h", toolbarEl.offsetHeight + "px");
+      }
+      if (window.ResizeObserver) new ResizeObserver(syncToolbarHeight).observe(toolbarEl);
+      window.addEventListener("resize", syncToolbarHeight);
+      syncToolbarHeight();
+    </script>
+  </body>
+</html>

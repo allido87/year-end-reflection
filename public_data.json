@@ -1,0 +1,981 @@
+{
+  "meta": {
+    "schema_version": "3.0",
+    "version": "public",
+    "selected_count": 54,
+    "light_10": [
+      7,
+      8,
+      9,
+      42,
+      48,
+      58,
+      70,
+      75,
+      86,
+      40
+    ],
+    "h_display_order": [
+      35,
+      39,
+      60,
+      36,
+      82,
+      40,
+      72
+    ],
+    "storage_keys": [
+      "year-review-v2",
+      "year-review-v2-autosave",
+      "year-review-v2-prefs"
+    ]
+  },
+  "groups": [
+    {
+      "key": "A",
+      "label": "기록·사실",
+      "chapter": "올해의 장면들",
+      "desc": "올해 무슨 일이 있었나",
+      "sort_order": 1
+    },
+    {
+      "key": "B",
+      "label": "성취·실패·일",
+      "chapter": "해낸 것과 놓친 것",
+      "desc": "성과와 결정",
+      "sort_order": 2
+    },
+    {
+      "key": "C",
+      "label": "몸·마음·자기 돌봄",
+      "chapter": "몸과 마음 돌보기",
+      "desc": "버티는 방식",
+      "sort_order": 3
+    },
+    {
+      "key": "D",
+      "label": "관계·감사",
+      "chapter": "사람들과의 시간",
+      "desc": "누구와 어떻게 지냈나",
+      "sort_order": 4
+    },
+    {
+      "key": "E",
+      "label": "취향·감각",
+      "chapter": "좋아한 것들",
+      "desc": "맛·흥·멋의 기록",
+      "sort_order": 5
+    },
+    {
+      "key": "F",
+      "label": "돈·시간·주의",
+      "chapter": "돈·시간·주의의 흐름",
+      "desc": "자원이 어디로 갔나",
+      "sort_order": 6
+    },
+    {
+      "key": "G",
+      "label": "욕망·결핍·내년",
+      "chapter": "바라는 것과 다음 해",
+      "desc": "원한 것과 남은 것",
+      "sort_order": 7
+    },
+    {
+      "key": "H",
+      "label": "가치·사회·요약",
+      "chapter": "한 해를 해석하기",
+      "desc": "한 해를 어떻게 해석하나",
+      "sort_order": 8
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S01",
+      "author": "연말 회고 질문 원본",
+      "url": null,
+      "published_at": "2026-12-25",
+      "title_summary": "영어 질문 40개"
+    },
+    {
+      "source_id": "S03",
+      "author": "@mindcafe_korea",
+      "url": "https://www.threads.com/@mindcafe_korea/post/DSKD9jwkm_x",
+      "published_at": "2025-12-12",
+      "title_summary": "일·관계·자기 돌봄 연말 회고 질문 15가지"
+    },
+    {
+      "source_id": "S04",
+      "author": "@airplanemode_speech",
+      "url": "https://www.threads.com/@airplanemode_speech/post/DSzRMuCE1Wz",
+      "published_at": "2025-12-28",
+      "title_summary": "월별 대표 사진·키워드, 감사 인사 루틴"
+    },
+    {
+      "source_id": "S05",
+      "author": "@caxokr",
+      "url": "https://www.threads.com/@caxokr/post/DhU4n9at2dA",
+      "published_at": "2026-12-24",
+      "title_summary": "AI 대화 기록 활용 마음 영수증·장면 5컷·끊긴 일"
+    },
+    {
+      "source_id": "S06",
+      "author": "@rooftop.space",
+      "url": "https://www.threads.com/@rooftop.space/post/DhFBUvMkyOB",
+      "published_at": "2026-12-18",
+      "title_summary": "PM 회고 베스트 질문 5개와 감사 인사"
+    },
+    {
+      "source_id": "S07",
+      "author": "@davejinlife",
+      "url": "https://www.threads.com/@davejinlife/post/DhUM0zFGMgr",
+      "published_at": "2026-12-24",
+      "title_summary": "캘린더·사진첩으로 회고 한 장 완성 방식"
+    },
+    {
+      "source_id": "S08",
+      "author": "@run.4.financial.freedom",
+      "url": "https://www.threads.com/@run.4.financial.freedom/post/DhG8JNKk-kY",
+      "published_at": "2026-12-19",
+      "title_summary": "2026 회고 시리즈: 가장 큰 배움"
+    },
+    {
+      "source_id": "S09",
+      "author": "@run.4.financial.freedom",
+      "url": "https://www.threads.com/@run.4.financial.freedom/post/DhSx1kdkzPj",
+      "published_at": "2026-12-23",
+      "title_summary": "2026 회고 시리즈: Ikigai 네 축"
+    },
+    {
+      "source_id": "S10",
+      "author": "@thecaleidoscopeco",
+      "url": "https://www.threads.com/@thecaleidoscopeco/post/Dg32v_dCbhb",
+      "published_at": "2026-12-13",
+      "title_summary": "솔직한 프롬프트·그림자 작업, 댓글의 질문들"
+    },
+    {
+      "source_id": "S14",
+      "author": "Sahil Bloom",
+      "url": "https://www.sahilbloom.com/newsletter/the-personal-annual-review",
+      "published_at": "",
+      "title_summary": "Personal Annual Review 7문항"
+    },
+    {
+      "source_id": "S15",
+      "author": "Peter F. Drucker",
+      "url": null,
+      "published_at": "1999",
+      "title_summary": "Managing Oneself (Harvard Business Review)"
+    },
+    {
+      "source_id": "S17",
+      "author": "YearCompass",
+      "url": "https://yearcompass.cru.me/",
+      "published_at": "",
+      "title_summary": "연말 회고 워크북"
+    },
+    {
+      "source_id": "S19",
+      "author": "Rainer Maria Rilke",
+      "url": "http://www.swans.com/library/art9/xxx100.html",
+      "published_at": "1903",
+      "title_summary": "Letters to a Young Poet: 질문을 살아내기"
+    },
+    {
+      "source_id": "S22",
+      "author": "Tim Ferriss",
+      "url": "https://tim.blog/2025/12/26/past-year-review/",
+      "published_at": "2021",
+      "title_summary": "Past Year Review: 캘린더 긍정·부정 20% 압축"
+    },
+    {
+      "source_id": "S24",
+      "author": "Chris Guillebeau",
+      "url": "https://chrisguillebeau.com/how-to-conduct-your-own-annual-review",
+      "published_at": "2008",
+      "title_summary": "Annual Review: 영역별 목표와 한 해의 주제"
+    },
+    {
+      "source_id": "S27",
+      "author": "Marcus Aurelius",
+      "url": null,
+      "published_at": "c.170",
+      "title_summary": "Meditations: 아침 준비와 자기 점검"
+    },
+    {
+      "source_id": "S28",
+      "author": "편집 제안",
+      "url": null,
+      "published_at": "2026-12-25",
+      "title_summary": "돈·시간·주의력·자동화에 관한 질문"
+    },
+    {
+      "source_id": "S29",
+      "author": "일본 올해의 한자 (일본한자능력검정협회)",
+      "url": "https://www.nikkansports.com/general/news/202612140001531.html",
+      "published_at": "2026-12-14",
+      "title_summary": "올해의 한자 발표와 한 글자 압축 전통"
+    },
+    {
+      "source_id": "S30",
+      "author": "야마시타 히데코 (단샤리)",
+      "url": "https://www.waseda.jp/inst/weekly/features/specialissue-kataduke/",
+      "published_at": "",
+      "title_summary": "단샤리: 지금의 나와 맞는 관계로 물건 다시 보기"
+    },
+    {
+      "source_id": "S32",
+      "author": "Russ Harris (ACT)",
+      "url": "https://www.actmindfully.com.au/upimages/powerpoint_for_Russ_Harris_ACT_Intro_2_Day_Workshop_2013.pdf_-_Adobe_Acrobat.pdf",
+      "published_at": "",
+      "title_summary": "수용전념치료: 가치 방향과 전념 행동, 선택점"
+    },
+    {
+      "source_id": "S33",
+      "author": "Emily Nagoski·Amelia Nagoski",
+      "url": "https://perfectsummary.com/books/burnout",
+      "published_at": "2019",
+      "title_summary": "Burnout: 스트레스 반응 사이클 닫기"
+    },
+    {
+      "source_id": "S34",
+      "author": "Dina Bell-Laroche",
+      "url": "https://dinabelllaroche.substack.com/p/learning-to-carry-what-cant-be-fixed",
+      "published_at": "",
+      "title_summary": "애도를 안고 새해로 건너가기"
+    },
+    {
+      "source_id": "S35",
+      "author": "Esther Perel",
+      "url": "https://podcastsdistilled.com/the-knowledge-project/71-esther-perel-cultivating-desire/",
+      "published_at": "",
+      "title_summary": "가까움과 분리 사이의 경계, 신뢰"
+    },
+    {
+      "source_id": "S36",
+      "author": "Rick Rubin",
+      "url": "https://thesmallbook.in/books/the-creative-act.html",
+      "published_at": "2023",
+      "title_summary": "The Creative Act: 주의와 창작"
+    },
+    {
+      "source_id": "S38",
+      "author": "Chen Xinran",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1906199/pdf",
+      "published_at": "2026-08-28",
+      "title_summary": "생성형 AI 글쓰기의 인지 오프로딩 연구"
+    },
+    {
+      "source_id": "S40",
+      "author": "Hal Hershfield",
+      "url": "https://inchli.com/research/goals/your-future-self/",
+      "published_at": "2011",
+      "title_summary": "미래 자아 연속성 연구 리뷰"
+    }
+  ],
+  "methods": [
+    {
+      "method_id": "M01",
+      "name": "월별 대표 사진 12장 + 월별 키워드",
+      "desc": "월마다 대표 사진 한 장과 키워드 하나로 한 해를 먼저 훑습니다.",
+      "source_id": "S04"
+    },
+    {
+      "method_id": "M02",
+      "name": "캘린더·사진첩을 근거로 회고 한 장 완성",
+      "desc": "기억만 쥐어짜지 않고 캘린더와 사진첩을 근거로 회고 한 장을 완성합니다.",
+      "source_id": "S07"
+    },
+    {
+      "method_id": "M03",
+      "name": "마음 영수증: 마음 쓴 곳과 근거 장면",
+      "desc": "올해 마음을 쓴 곳을 항목별로 적고, 각 항목의 근거 장면을 한 줄로 붙입니다.",
+      "source_id": "S05"
+    },
+    {
+      "method_id": "M04",
+      "name": "올해의 장면 5컷",
+      "desc": "한 해를 영화 장면 다섯 개로 골라 월·제목·그때의 고민을 적습니다.",
+      "source_id": "S05"
+    },
+    {
+      "method_id": "M05",
+      "name": "끊긴 일 하나를 주 1회 30분으로 다시 짜기",
+      "desc": "하겠다고 해 놓고 멈춘 일 중 하나만 골라 주 1회 30분 크기로 줄여 다시 시작합니다.",
+      "source_id": "S05"
+    },
+    {
+      "method_id": "M06",
+      "name": "Ikigai 네 축 점검",
+      "desc": "좋아하는 것, 잘하는 것, 세상이 필요로 하는 것, 돈을 벌 수 있는 것으로 점검합니다.",
+      "source_id": "S09"
+    },
+    {
+      "method_id": "M07",
+      "name": "감사 인사 전하기",
+      "desc": "올해 고마웠던 사람에게 감사 인사를 전합니다.",
+      "source_id": "S04"
+    },
+    {
+      "method_id": "M08",
+      "name": "일·관계·자기 돌봄으로 나눠 마음까지 점검",
+      "desc": "성취만 확인하면 자신을 몰아세우기 쉬우니 일·관계·자기 돌봄으로 나눠 마음까지 점검합니다.",
+      "source_id": "S03"
+    },
+    {
+      "method_id": "M09",
+      "name": "예쁜 페이지보다 솔직한 답, 피하는 질문 표시",
+      "desc": "예쁜 페이지보다 솔직한 답이 먼저입니다. 피하고 싶은 질문일수록 표시해 두고 천천히 답합니다.",
+      "source_id": "S10"
+    },
+    {
+      "method_id": "M10",
+      "name": "캘린더 긍정·부정 목록에서 핵심 20% 압축",
+      "desc": "캘린더에서 긍정·부정 경험을 나누고, 핵심 20%만 남겨 패턴을 봅니다.",
+      "source_id": "S22"
+    },
+    {
+      "method_id": "M11",
+      "name": "영역별 목표와 한 해의 주제 한 단어",
+      "desc": "영역별 목표를 점검한 뒤 한 해를 관통하는 주제 한 단어를 고릅니다.",
+      "source_id": "S24"
+    },
+    {
+      "method_id": "M12",
+      "name": "아침에 만날 어려움 미리 그려보기",
+      "desc": "아침에 오늘 만날 어려움과 그때의 태도를 미리 그려봅니다.",
+      "source_id": "S27"
+    },
+    {
+      "method_id": "M13",
+      "name": "단샤리 서랍 하나: 비워서 지금 필요한지만으로 다시 채우기",
+      "desc": "서랍 하나를 비우고 지금의 나에게 필요한 것만으로 다시 채웁니다.",
+      "source_id": "S30"
+    },
+    {
+      "method_id": "M14",
+      "name": "올해의 한 글자 고르기: 장면 10개에서 한 글자로 압축",
+      "desc": "올해의 장면 열 개를 모은 뒤 한 글자로 압축해 봅니다.",
+      "source_id": "S29"
+    },
+    {
+      "method_id": "M15",
+      "name": "미래의 나에게 편지와 답장 쓰기",
+      "desc": "미래의 나에게 편지를 쓰고, 미래의 내가 답장하는 형식으로 이어갑니다.",
+      "source_id": "S40"
+    },
+    {
+      "method_id": "M16",
+      "name": "스트레스 사이클 닫기 의식: 일과 저녁 경계에 몸으로 풀기",
+      "desc": "일과 저녁의 경계에서 몸을 움직여 스트레스 반응을 마무리합니다.",
+      "source_id": "S33"
+    },
+    {
+      "method_id": "M17",
+      "name": "애도 편지 쓰기: 끝난 일에 마무리 의식으로",
+      "desc": "끝난 일이나 관계에 편지를 써서 애도와 마무리의 자리를 만듭니다.",
+      "source_id": "S34"
+    },
+    {
+      "method_id": "M18",
+      "name": "ACT 선택점 점검: 멈추고 알아차리고 가치 방향으로 한 걸음",
+      "desc": "멈추고 알아차린 뒤, 가치 방향으로 할 수 있는 한 걸음을 고릅니다.",
+      "source_id": "S32"
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "ko": "올해 처음으로 해본 일은 무엇인가요?",
+      "en": "What did you do this year that you'd never done before?",
+      "primary_group": "A",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 1
+    },
+    {
+      "n": 4,
+      "ko": "가까운 사람 중 세상을 떠난 사람이 있나요?",
+      "en": "Did anyone close to you die?",
+      "primary_group": "A",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 2
+    },
+    {
+      "n": 5,
+      "ko": "어떤 도시·지역·나라를 방문했나요?",
+      "en": "What cities/states/countries did you visit?",
+      "primary_group": "A",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 3
+    },
+    {
+      "n": 7,
+      "ko": "올해의 어떤 날짜가 기억에 새겨질 것 같나요? 그 이유는 무엇인가요?",
+      "en": "What date(s) from this year will remain etched upon your memory, and why?",
+      "primary_group": "A",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 4
+    },
+    {
+      "n": 21,
+      "ko": "연휴는 어떻게 보내고 있나요?",
+      "en": "How are you spending the holidays?",
+      "primary_group": "A",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 5
+    },
+    {
+      "n": 31,
+      "ko": "생일에는 무엇을 했나요?",
+      "en": "What did you do on your birthday?",
+      "primary_group": "A",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 6
+    },
+    {
+      "n": 8,
+      "ko": "올해 가장 큰 성취는 무엇인가요?",
+      "en": "What was your biggest achievement of the year?",
+      "primary_group": "B",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 7
+    },
+    {
+      "n": 9,
+      "ko": "올해 가장 큰 실패는 무엇인가요?",
+      "en": "What was your biggest failure?",
+      "primary_group": "B",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 8
+    },
+    {
+      "n": 44,
+      "ko": "잘 풀리지 않는데도 계속 붙잡고 있던 일은 무엇인가요?",
+      "en": "",
+      "primary_group": "B",
+      "source_id": "S06",
+      "source_url": "https://www.threads.com/@rooftop.space/post/DhFBUvMkyOB",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 9
+    },
+    {
+      "n": 45,
+      "ko": "내가 틀렸다고 인정한 순간은 언제였나요?",
+      "en": "",
+      "primary_group": "B",
+      "source_id": "S06",
+      "source_url": "https://www.threads.com/@rooftop.space/post/DhFBUvMkyOB",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 10
+    },
+    {
+      "n": 46,
+      "ko": "내년에 그만둘 일 하나를 고른다면 무엇인가요?",
+      "en": "",
+      "primary_group": "B",
+      "source_id": "S06",
+      "source_url": "https://www.threads.com/@rooftop.space/post/DhFBUvMkyOB",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 11
+    },
+    {
+      "n": 49,
+      "ko": "직접 부딪혀 내 것으로 만들었다고 느낀 가장 큰 배움은 무엇인가요?",
+      "en": "",
+      "primary_group": "B",
+      "source_id": "S08",
+      "source_url": "https://www.threads.com/@run.4.financial.freedom/post/DhG8JNKk-kY",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 12
+    },
+    {
+      "n": 61,
+      "ko": "중요한 결정에서 기대한 결과와 실제 결과가 어떻게 달랐고, 그 차이에서 드러난 내 강점은 무엇인가요?",
+      "en": "Where did expected and actual results differ in an important decision, and what strength did that difference reveal?",
+      "primary_group": "B",
+      "source_id": "S15",
+      "source_url": null,
+      "ui_type": "split_textarea",
+      "optional": false,
+      "display_order": 13
+    },
+    {
+      "n": 88,
+      "ko": "AI와 도구에 맡기면서 내 판단이 강해진 부분과, 오히려 약해진 부분은 각각 무엇인가요?",
+      "en": "Where did delegating to AI and tools strengthen my judgment, and where did it weaken it?",
+      "primary_group": "B",
+      "source_id": "S38",
+      "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1906199/pdf",
+      "ui_type": "split_textarea",
+      "optional": false,
+      "display_order": 14
+    },
+    {
+      "n": 11,
+      "ko": "아프거나 다친 적이 있나요?",
+      "en": "Did you suffer illness or injury?",
+      "primary_group": "C",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 15
+    },
+    {
+      "n": 18,
+      "ko": "작년 이맘때와 비교하면 더 행복한가요, 더 슬픈가요? 더 말랐나요, 더 쪘나요? 더 부유해졌나요, 더 가난해졌나요?",
+      "en": "Compared to this time last year, are you: happier or sadder? Thinner or fatter? Richer or poorer?",
+      "primary_group": "C",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "split_textarea",
+      "optional": false,
+      "display_order": 16
+    },
+    {
+      "n": 34,
+      "ko": "무엇이 당신을 제정신으로 버티게 해줬나요?",
+      "en": "What kept you sane?",
+      "primary_group": "C",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 17
+    },
+    {
+      "n": 41,
+      "ko": "유용하지는 않았지만 순수하게 즐거웠던 경험이 있었나요?",
+      "en": "",
+      "primary_group": "C",
+      "source_id": "S03",
+      "source_url": "https://www.threads.com/@mindcafe_korea/post/DSKD9jwkm_x",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 18
+    },
+    {
+      "n": 42,
+      "ko": "나에게 맞는 휴식은 어떤 모습이었고, 올해 실제로 누렸나요?",
+      "en": "",
+      "primary_group": "C",
+      "source_id": "S03",
+      "source_url": "https://www.threads.com/@mindcafe_korea/post/DSKD9jwkm_x",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 19
+    },
+    {
+      "n": 43,
+      "ko": "숨을 돌리고 싶을 때 찾아간 공간은 어디였나요?",
+      "en": "",
+      "primary_group": "C",
+      "source_id": "S03",
+      "source_url": "https://www.threads.com/@mindcafe_korea/post/DSKD9jwkm_x",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 20
+    },
+    {
+      "n": 83,
+      "ko": "문제가 끝난 뒤에도 몸에 남아 있던 긴장은 무엇이었고, 그것을 어떻게 풀어냈나요, 혹은 풀지 못했나요?",
+      "en": "What tension stayed in my body after the problem ended, and how did I discharge it, or fail to?",
+      "primary_group": "C",
+      "source_id": "S33",
+      "source_url": "https://perfectsummary.com/books/burnout",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 21
+    },
+    {
+      "n": 13,
+      "ko": "누구의 행동이 축하받을 만했나요?",
+      "en": "Whose behavior merited celebration?",
+      "primary_group": "D",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 22
+    },
+    {
+      "n": 22,
+      "ko": "올해 사랑에 빠졌나요?",
+      "en": "Did you fall in love this year?",
+      "primary_group": "D",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 23
+    },
+    {
+      "n": 37,
+      "ko": "누가 그리웠나요?",
+      "en": "Who did you miss?",
+      "primary_group": "D",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 24
+    },
+    {
+      "n": 38,
+      "ko": "올해 새로 만난 사람 중 가장 좋은 사람은 누구인가요?",
+      "en": "Who was the best new person you met?",
+      "primary_group": "D",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 25
+    },
+    {
+      "n": 47,
+      "ko": "관계가 편안하다고 느낀 조건은 무엇이었나요?",
+      "en": "",
+      "primary_group": "D",
+      "source_id": "S03",
+      "source_url": "https://www.threads.com/@mindcafe_korea/post/DSKD9jwkm_x",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 26
+    },
+    {
+      "n": 48,
+      "ko": "특별히 감사 인사를 전하고 싶은 사람은 누구인가요?",
+      "en": "",
+      "primary_group": "D",
+      "source_id": "S06",
+      "source_url": "https://www.threads.com/@rooftop.space/post/DhFBUvMkyOB",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 27
+    },
+    {
+      "n": 85,
+      "ko": "가까운 관계에서 가까움과 거리 사이의 경계를 다시 정해야 했던 순간은 언제였고, 말하지 못한 필요는 무엇이었나요?",
+      "en": "When did I need to redraw closeness and separateness in a close relationship, and what need went unspoken?",
+      "primary_group": "D",
+      "source_id": "S35",
+      "source_url": "https://podcastsdistilled.com/the-knowledge-project/71-esther-perel-cultivating-desire/",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 28
+    },
+    {
+      "n": 12,
+      "ko": "올해 산 것 중 가장 잘 산 것은 무엇인가요?",
+      "en": "What was the best thing you bought?",
+      "primary_group": "E",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 29
+    },
+    {
+      "n": 16,
+      "ko": "정말, 정말, 정말 신나고 설렜던 일은 무엇인가요?",
+      "en": "What did you get really, really, really excited about?",
+      "primary_group": "E",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 30
+    },
+    {
+      "n": 17,
+      "ko": "언제 들어도 올해가 떠오를 노래는 무엇인가요?",
+      "en": "What song will always remind you of this year?",
+      "primary_group": "E",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 31
+    },
+    {
+      "n": 25,
+      "ko": "읽은 책 중 가장 좋았던 책은 무엇인가요?",
+      "en": "What was the best book you read?",
+      "primary_group": "E",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 32
+    },
+    {
+      "n": 28,
+      "ko": "가장 맛있었던 한 끼는 무엇인가요?",
+      "en": "What was your favorite meal?",
+      "primary_group": "E",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 33
+    },
+    {
+      "n": 70,
+      "ko": "올해 최고의 순간을 소리·냄새·맛 같은 감각으로 기억한다면 무엇이 떠오르나요?",
+      "en": "If I remember this year's best moment through the senses, what sounds, smells, or tastes return?",
+      "primary_group": "E",
+      "source_id": "S17",
+      "source_url": "https://yearcompass.cru.me/",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 34
+    },
+    {
+      "n": 86,
+      "ko": "올해 직접 만들어 내놓은 것 중 가장 나다웠던 것은 무엇인가요?",
+      "en": "Of the things I made and put into the world this year, which felt most like me?",
+      "primary_group": "E",
+      "source_id": "S36",
+      "source_url": "https://thesmallbook.in/books/the-creative-act.html",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 35
+    },
+    {
+      "n": 15,
+      "ko": "돈은 주로 어디에 썼나요?",
+      "en": "Where did most of your money go?",
+      "primary_group": "F",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 36
+    },
+    {
+      "n": 19,
+      "ko": "더 많이 했으면 좋았을 일은 무엇인가요?",
+      "en": "What do you wish you'd done more of?",
+      "primary_group": "F",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 37
+    },
+    {
+      "n": 20,
+      "ko": "덜 했으면 좋았을 일은 무엇인가요?",
+      "en": "What do you wish you'd done less of?",
+      "primary_group": "F",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 38
+    },
+    {
+      "n": 58,
+      "ko": "올해 에너지를 만든 사람·활동·프로젝트와, 에너지를 빼앗은 것은 각각 무엇이었나요?",
+      "en": "What people, activities, or projects created energy this year, and which ones drained it?",
+      "primary_group": "F",
+      "source_id": "S14",
+      "source_url": "https://www.sahilbloom.com/newsletter/the-personal-annual-review",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 39
+    },
+    {
+      "n": 75,
+      "ko": "돈과 시간을 아끼지 않고 쓴 것 중 가장 만족한 선택과, 가장 아까웠던 선택은 무엇인가요?",
+      "en": "Where were you glad to spend money and time, and which spend do you regret most?",
+      "primary_group": "F",
+      "source_id": "S28",
+      "source_url": null,
+      "ui_type": "split_textarea",
+      "optional": false,
+      "display_order": 40
+    },
+    {
+      "n": 76,
+      "ko": "올해 내 주의력을 가장 많이 빼앗은 습관·도구 하나와, 가장 잘 자동화하거나 단순화한 일 하나는 무엇인가요?",
+      "en": "What habit or tool drained your attention most, and what task did you automate or simplify best?",
+      "primary_group": "F",
+      "source_id": "S28",
+      "source_url": null,
+      "ui_type": "split_textarea",
+      "optional": false,
+      "display_order": 41
+    },
+    {
+      "n": 6,
+      "ko": "올해는 없었지만 내년에는 갖고 싶은 것은 무엇인가요?",
+      "en": "What would you like to have next year that you lacked this year?",
+      "primary_group": "G",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 42
+    },
+    {
+      "n": 29,
+      "ko": "원했고, 결국 얻은 것은 무엇인가요?",
+      "en": "What did you want and get?",
+      "primary_group": "G",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 43
+    },
+    {
+      "n": 30,
+      "ko": "원했지만 얻지 못한 것은 무엇인가요?",
+      "en": "What did you want and not get?",
+      "primary_group": "G",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 44
+    },
+    {
+      "n": 50,
+      "ko": "두려움이 없다면 어떤 변화를 원하나요?",
+      "en": "",
+      "primary_group": "G",
+      "source_id": "S03",
+      "source_url": "https://www.threads.com/@mindcafe_korea/post/DSKD9jwkm_x",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 45
+    },
+    {
+      "n": 59,
+      "ko": "두려움 때문에 하지 않은 일은 무엇인가요?",
+      "en": "What did I not do because of fear?",
+      "primary_group": "G",
+      "source_id": "S14",
+      "source_url": "https://www.sahilbloom.com/newsletter/the-personal-annual-review",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 46
+    },
+    {
+      "n": 90,
+      "ko": "5~10년 뒤의 내가 고마워할 올해의 선택은 무엇이고, 미래의 나에게 떠넘긴 것은 무엇인가요?",
+      "en": "What choice this year will my self in five to ten years thank me for, and what did I pass on to them?",
+      "primary_group": "G",
+      "source_id": "S40",
+      "source_url": "https://inchli.com/research/goals/your-future-self/",
+      "ui_type": "split_textarea",
+      "optional": false,
+      "display_order": 47
+    },
+    {
+      "n": 35,
+      "ko": "가장 존경한 유명인·공인은 누구인가요?",
+      "en": "Which celebrity/public figure did you admire the most?",
+      "primary_group": "H",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": true,
+      "display_order": 48
+    },
+    {
+      "n": 39,
+      "ko": "올해 배운 소중한 삶의 교훈은 무엇인가요?",
+      "en": "What valuable life lesson did you learn this year?",
+      "primary_group": "H",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 49
+    },
+    {
+      "n": 60,
+      "ko": "올해 마음을 바꾼 것은 무엇인가요?",
+      "en": "What did I change my mind about this year?",
+      "primary_group": "H",
+      "source_id": "S14",
+      "source_url": "https://www.sahilbloom.com/newsletter/the-personal-annual-review",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 50
+    },
+    {
+      "n": 36,
+      "ko": "가장 마음을 흔든 정치적 이슈는 무엇인가요?",
+      "en": "What political issue stirred you the most?",
+      "primary_group": "H",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": true,
+      "display_order": 51
+    },
+    {
+      "n": 82,
+      "ko": "목표를 이뤘는지와 별개로, 올해 나는 어떤 사람으로 행동했고 어떤 순간에 그 방향에서 멀어졌나요?",
+      "en": "Apart from hitting goals, what kind of person did I act as this year, and when did I drift from that direction?",
+      "primary_group": "H",
+      "source_id": "S32",
+      "source_url": "https://www.actmindfully.com.au/upimages/powerpoint_for_Russ_Harris_ACT_Intro_2_Day_Workshop_2013.pdf_-_Adobe_Acrobat.pdf",
+      "ui_type": "split_textarea",
+      "optional": false,
+      "display_order": 52
+    },
+    {
+      "n": 40,
+      "ko": "올해를 요약하는 인용구는 무엇인가요?",
+      "en": "What is a quote that sums up your year?",
+      "primary_group": "H",
+      "source_id": "S01",
+      "source_url": null,
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 53
+    },
+    {
+      "n": 72,
+      "ko": "아직 답이 없어도, 내년에도 살아갈 질문은 무엇인가요?",
+      "en": "What question will I keep living with next year, even without an answer yet?",
+      "primary_group": "H",
+      "source_id": "S19",
+      "source_url": "http://www.swans.com/library/art9/xxx100.html",
+      "ui_type": "textarea",
+      "optional": false,
+      "display_order": 54
+    }
+  ]
+}
