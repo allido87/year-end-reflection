@@ -524,7 +524,17 @@
       "source_url": null,
       "ui_type": "split_textarea",
       "optional": false,
-      "display_order": 13
+      "display_order": 13,
+      "answer_fields": [
+        {
+          "key": "expected",
+          "label": "기대한 결과"
+        },
+        {
+          "key": "actual_strength",
+          "label": "실제 결과와 드러난 강점"
+        }
+      ]
     },
     {
       "n": 88,
@@ -535,7 +545,17 @@
       "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1906199/pdf",
       "ui_type": "split_textarea",
       "optional": false,
-      "display_order": 14
+      "display_order": 14,
+      "answer_fields": [
+        {
+          "key": "strengthened",
+          "label": "내 판단이 강해진 부분"
+        },
+        {
+          "key": "weakened",
+          "label": "내 판단이 약해진 부분"
+        }
+      ]
     },
     {
       "n": 11,
@@ -557,7 +577,21 @@
       "source_url": null,
       "ui_type": "split_textarea",
       "optional": false,
-      "display_order": 16
+      "display_order": 16,
+      "answer_fields": [
+        {
+          "key": "emotion",
+          "label": "정서 — 더 행복한가요, 더 슬픈가요?"
+        },
+        {
+          "key": "body",
+          "label": "몸 — 더 말랐나요, 더 쪘나요?"
+        },
+        {
+          "key": "finance",
+          "label": "재정 — 더 부유해졌나요, 더 가난해졌나요?"
+        }
+      ]
     },
     {
       "n": 34,
@@ -821,7 +855,17 @@
       "source_url": null,
       "ui_type": "split_textarea",
       "optional": false,
-      "display_order": 40
+      "display_order": 40,
+      "answer_fields": [
+        {
+          "key": "glad",
+          "label": "가장 만족한 선택"
+        },
+        {
+          "key": "regret",
+          "label": "가장 아까웠던 선택"
+        }
+      ]
     },
     {
       "n": 76,
@@ -832,7 +876,17 @@
       "source_url": null,
       "ui_type": "split_textarea",
       "optional": false,
-      "display_order": 41
+      "display_order": 41,
+      "answer_fields": [
+        {
+          "key": "drained",
+          "label": "주의력을 가장 많이 빼앗은 것"
+        },
+        {
+          "key": "simplified",
+          "label": "가장 잘 자동화하거나 단순화한 일"
+        }
+      ]
     },
     {
       "n": 6,
@@ -898,7 +952,17 @@
       "source_url": "https://inchli.com/research/goals/your-future-self/",
       "ui_type": "split_textarea",
       "optional": false,
-      "display_order": 47
+      "display_order": 47,
+      "answer_fields": [
+        {
+          "key": "thanks",
+          "label": "미래의 내가 고마워할 선택"
+        },
+        {
+          "key": "passed",
+          "label": "미래의 나에게 떠넘긴 것"
+        }
+      ]
     },
     {
       "n": 35,
@@ -953,7 +1017,17 @@
       "source_url": "https://www.actmindfully.com.au/upimages/powerpoint_for_Russ_Harris_ACT_Intro_2_Day_Workshop_2013.pdf_-_Adobe_Acrobat.pdf",
       "ui_type": "split_textarea",
       "optional": false,
-      "display_order": 52
+      "display_order": 52,
+      "answer_fields": [
+        {
+          "key": "acted",
+          "label": "어떤 사람으로 행동했나요?"
+        },
+        {
+          "key": "drifted",
+          "label": "그 방향에서 멀어진 순간"
+        }
+      ]
     },
     {
       "n": 40,
