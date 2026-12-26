@@ -529,17 +529,20 @@
       body.v5-home #questionArea, body.v5-home #methods, body.v5-home .closing { display: none; }
       body:not(.v5-home) #focusHome { display: none; }
       .v5-progress-line { margin: 14px 0 4px; color: var(--muted); font-size: 14px; }
-      .v5-part { margin: 34px 0 0; }
-      .v5-part h2 { font-family: Georgia, "Apple SD Gothic Neo", serif; font-size: 21px; margin: 0 0 4px; }
-      .v5-part .v5-part-no { color: var(--accent); font-size: 12.5px; font-weight: 700; letter-spacing: .12em; margin: 0 0 6px; }
-      .v5-chunk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
-      .v5-chunk-card { text-align: left; padding: 18px; border-radius: 16px; min-height: 104px;
+      .v5-part { margin: 22px 0 0; }
+      .v5-part h2 { font-family: Georgia, "Apple SD Gothic Neo", serif; font-size: 19px; margin: 0; display: flex; align-items: baseline; gap: 8px; }
+      .v5-part .v5-part-no { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .08em; flex: none; }
+      .v5-chunk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin-top: 10px; }
+      .v5-chunk-card { text-align: left; padding: 12px 14px; border-radius: 12px; min-height: 52px;
         border: 1px solid var(--line-soft); background: var(--card); color: var(--ink);
-        box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; }
-      .v5-chunk-card .code { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
-      .v5-chunk-card .title { font-size: 16.5px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
-      .v5-chunk-card .meta { margin-top: auto; color: var(--muted); font-size: 13px; }
+        box-shadow: var(--shadow); display: flex; flex-direction: row; align-items: center; gap: 10px; }
+      .v5-chunk-card .code { color: var(--accent); font-size: 12.5px; font-weight: 700; letter-spacing: .06em;
+        flex: none; min-width: 28px; font-variant-numeric: tabular-nums; }
+      .v5-chunk-card .title { font-size: 15.5px; font-weight: 700; line-height: 1.35;
+        flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .v5-chunk-card .meta { color: var(--muted); font-size: 13.5px; flex: none; font-variant-numeric: tabular-nums; }
       .v5-chunk-card.done { border-color: var(--olive); }
+      .v5-chunk-card.done .meta { color: var(--olive); font-weight: 700; }
       .focus-stage { max-width: 640px; margin: 0 auto; padding: 56px 0 20px; text-align: left; }
       .focus-stage .stage-code { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .12em; margin: 0 0 10px; }
       .focus-stage h2 { font-family: Georgia, "Apple SD Gothic Neo", serif; font-size: clamp(26px, 6vw, 36px);
@@ -554,8 +557,10 @@
       @media (max-width: 560px) {
         header.intro { padding-top: 22px; }
         .settings-open { margin-bottom: 18px; }
-        .v5-chunk-grid { grid-template-columns: 1fr; }
-        .v5-chunk-card { min-height: 88px; }
+        .v5-chunk-grid { grid-template-columns: 1fr; gap: 8px; }
+        .v5-chunk-card { min-height: 52px; }
+        .q { padding: 20px 2px 18px; }
+        .q textarea { font-size: 16px; min-height: 112px; }
         .focus-stage { padding-top: 36px; }
         .focus-stage .stage-actions .btn { flex: 1 1 100%; justify-content: center; }
       }
@@ -2579,18 +2584,22 @@
           if (c.part !== lastPart) {
             lastPart = c.part;
             var sec = el("section", "v5-part");
-            sec.appendChild(el("p", "v5-part-no", c.part));
-            sec.appendChild(el("h2", null, c.part_title));
+            var partHead = el("h2");
+            partHead.appendChild(el("span", "v5-part-no", c.part + " ·"));
+            partHead.appendChild(document.createTextNode(c.part_title));
+            sec.appendChild(partHead);
             grid = el("div", "v5-chunk-grid");
             sec.appendChild(grid);
             toc.appendChild(sec);
           }
           var card = el("button", "v5-chunk-card" + (chunkDone(c) === c.nums.length ? " done" : ""));
           card.type = "button";
+          card.setAttribute("aria-label", c.code + " " + c.title + ", " + chunkDone(c) + "/" + c.nums.length +
+            (chunkDone(c) === c.nums.length ? ", 완료" : ""));
           card.appendChild(el("span", "code", c.code));
           card.appendChild(el("span", "title", c.title));
           card.appendChild(el("span", "meta",
-            chunkDone(c) + " / " + c.nums.length + " 답변"));
+            chunkDone(c) + "/" + c.nums.length));
           card.addEventListener("click", function () { openChunk(i); });
           grid.appendChild(card);
         });
