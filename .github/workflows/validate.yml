@@ -1,0 +1,61 @@
+name: Validate Public Page
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate public artifact
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+          from pathlib import Path
+
+          errors = []
+          html = Path("index.html").read_text(encoding="utf-8")
+          if "\ufffd" in html:
+              errors.append("index.html contains U+FFFD")
+          if "connect-src 'none'" not in html:
+              errors.append("CSP connect-src 'none' missing")
+          for pat in [r"\bfetch\s*\(", r"XMLHttpRequest", r"sendBeacon", r"WebSocket", r"EventSource"]:
+              if re.search(pat, html):
+                  errors.append(f"external network call pattern found: {pat}")
+          for field in ["user_selected", "user_memo", "user_priority", "is_tombstoned", "year_review.db"]:
+              for path in Path(".").rglob("*"):
+                  if path.is_file() and ".git" not in path.parts and ".github" not in path.parts and field in path.read_text(encoding="utf-8", errors="ignore"):
+                      errors.append(f"forbidden field {field} in {path}")
+          data = json.loads(Path("public_data.json").read_text(encoding="utf-8"))
+          questions = data["questions"]
+          if len(questions) != 54:
+              errors.append(f"expected 54 questions, got {len(questions)}")
+          split_expect = {18: 3, 61: 2, 75: 2, 76: 2, 82: 2, 88: 2, 90: 2}
+          by_num = {q["n"]: q for q in questions}
+          for n, count in split_expect.items():
+              fields = by_num.get(n, {}).get("answer_fields") or []
+              if len(fields) != count:
+                  errors.append(f"question {n} answer_fields expected {count}, got {len(fields)}")
+          seq = json.loads(Path("focus_sequence.json").read_text(encoding="utf-8"))
+          if len(seq["parts"]) != 7:
+              errors.append(f"expected 7 parts, got {len(seq['parts'])}")
+          if len(seq["chunks"]) != 14:
+              errors.append(f"expected 14 chunks, got {len(seq['chunks'])}")
+          nums = [n for chunk in seq["chunks"] for n in chunk["nums"]]
+          if len(nums) != 54 or len(set(nums)) != 54:
+              errors.append(f"focus sequence must cover 54 unique questions, got {len(nums)}/{len(set(nums))}")
+          if set(nums) != set(by_num):
+              errors.append("focus sequence question set differs from public_data")
+          if errors:
+              print("\n".join(errors)); sys.exit(1)
+          print("public artifact validation passed: 54 questions, 7 parts, 14 chunks")
+          PY
