@@ -318,7 +318,7 @@
         width: 100%; margin-top: 8px; resize: none; overflow: hidden;
         font-family: inherit; font-size: 16px; line-height: 1.7; color: var(--ink);
         background: var(--card); border: 1px solid var(--line-soft);
-        border-radius: 12px; padding: 10px 13px; min-height: 88px;
+        border-radius: 12px; padding: 10px 13px; min-height: 84px;
         box-shadow: var(--shadow); outline: none;
         transition: border-color 0.15s, box-shadow 0.15s;
       }
@@ -490,11 +490,21 @@
       .focus-overlay { position: fixed; inset: 0; z-index: 64; overflow-y: auto; background: var(--paper); padding: 0 20px 40px; }
       .focus-overlay[hidden] { display: none; }
       .focus-inner { max-width: 780px; margin: 0 auto; }
-      .focus-progress { position: sticky; top: 0; height: 4px; margin: 0 -20px; background: var(--line-soft); }
+      .focus-progress { position: sticky; top: 0; height: 2px; margin: 0 -20px; background: var(--line-soft); }
       .focus-progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width .25s ease; }
       .focus-head { display: flex; align-items: center; gap: 12px; padding: 22px 0 4px; }
-      .focus-count { color: var(--muted); font-size: 14px; }
-      .focus-close { margin-left: auto; }
+      .focus-count { color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; margin-left: auto; }
+      #focusTitle { color: var(--muted); font-size: 13.5px; font-weight: 600; }
+      .focus-close { background: none; border: none; box-shadow: none; color: var(--muted);
+        font-size: 13.5px; padding: 8px 4px; min-height: 40px; }
+      #focusPrevBtn { background: none; border: none; box-shadow: none; color: var(--muted); padding: 10px 4px; }
+      #focusNextBtn { background: transparent; border: 1px solid var(--line); color: var(--ink-soft);
+        transition: background .2s ease, color .2s ease, border-color .2s ease; }
+      #focusNextBtn.has-answer { background: var(--accent); border-color: var(--accent); color: #fff8ef; }
+      html[data-theme="dark"] #focusNextBtn.has-answer { color: #241708; }
+      @keyframes focusIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      .focus-anim { animation: focusIn 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+      @media (prefers-reduced-motion: reduce) { .focus-anim { animation: none; } }
       .focus-card-slot .q { border-bottom: none; padding-top: 20px; }
       .focus-card-slot .bookmark-btn { display: none; }
       .focus-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 16px; }
@@ -538,7 +548,7 @@
       .v5-chunk-card { text-align: left; padding: 12px 14px; border-radius: 12px; min-height: 52px;
         border: 1px solid var(--line-soft); background: var(--card); color: var(--ink);
         box-shadow: var(--shadow); display: flex; flex-direction: row; align-items: center; gap: 10px; }
-      .v5-chunk-card .code { color: var(--muted); opacity: 0.65; font-size: 12.5px; font-weight: 700; letter-spacing: .06em;
+      .v5-chunk-card .code { color: var(--muted); opacity: 0.6; font-size: 12.5px; font-weight: 700; letter-spacing: .06em;
         flex: none; min-width: 28px; font-variant-numeric: tabular-nums; }
       .v5-chunk-card .title { font-size: 15.5px; font-weight: 700; line-height: 1.35;
         flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -715,9 +725,9 @@
       <div class="focus-progress" aria-hidden="true"><div class="focus-progress-fill" id="focusProgressFill"></div></div>
       <div class="focus-inner">
         <div class="focus-head">
+          <button class="btn focus-close" id="focusCloseBtn" type="button">← 처음으로</button>
           <strong id="focusTitle">한 문항씩 집중해서 쓰기</strong>
           <span class="focus-count" id="focusCount"></span>
-          <button class="btn focus-close" id="focusCloseBtn" type="button">처음으로</button>
         </div>
 
         <div class="focus-stage" id="focusStage" hidden>
@@ -733,8 +743,8 @@
           <p id="focusHintText"></p>
         </details>
         <div class="focus-actions">
-          <button class="btn" id="focusPrevBtn" type="button">이전</button>
-          <button class="btn primary" id="focusNextBtn" type="button">다음</button>
+          <button class="btn" id="focusPrevBtn" type="button">← 이전</button>
+          <button class="btn" id="focusNextBtn" type="button">다음 →</button>
         </div>
       </div>
     </section>
@@ -2014,7 +2024,7 @@
       var infoPopovers = {};
       function autoGrow(ta) {
         ta.style.height = "auto";
-        ta.style.height = Math.max(88, ta.scrollHeight || 88) + "px";
+        ta.style.height = Math.max(84, ta.scrollHeight || 84) + "px";
       }
       function refreshCard(q) {
         items[q.n].classList.toggle("answered", isAnswered(q));
@@ -2568,8 +2578,16 @@
       var focusQuestion = null;
       var stageMode = null; /* "intro" | "question" | "interlude" */
       var hintTimer = null, hintTyped = false, hintUserClosed = false, hintProgrammatic = false;
+      function syncNextState() {
+        var btn = document.getElementById("focusNextBtn");
+        if (btn && focusQuestion) btn.classList.toggle("has-answer", isAnswered(focusQuestion));
+      }
+      function animateFocus(el) {
+        if (!el) return;
+        el.classList.remove("focus-anim"); void el.offsetWidth; el.classList.add("focus-anim");
+      }
       function clearHintTimer() { if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; } }
-      focusSlot.addEventListener("input", function () { hintTyped = true; clearHintTimer(); });
+      focusSlot.addEventListener("input", function () { hintTyped = true; clearHintTimer(); syncNextState(); });
       focusHint.addEventListener("toggle", function () {
         if (!focusHint.open && !hintProgrammatic) { hintUserClosed = true; clearHintTimer(); }
       });
@@ -2654,10 +2672,11 @@
         buttons.forEach(function (b) { actions.appendChild(b); });
         document.getElementById("focusTitle").textContent = c.code + " " + c.title;
         document.getElementById("focusCount").textContent =
-          stageMode === "interlude" ? c.nums.length + " / " + c.nums.length : "";
+          stageMode === "interlude" ? c.nums.length + "/" + c.nums.length : "";
         document.getElementById("focusProgressFill").style.width =
           stageMode === "interlude" ? "100%" : "0%";
         focusOverlay.scrollTop = 0;
+        animateFocus(focusStage);
       }
       function showChunkIntro(i) {
         chunkIndex = i;
@@ -2713,14 +2732,17 @@
         li.classList.remove("hidden");
         document.getElementById("focusTitle").textContent = c.code + " " + c.title;
         document.getElementById("focusCount").textContent =
-          (focusIndex + 1) + " / " + qs.length;
+          (focusIndex + 1) + "/" + qs.length;
         document.getElementById("focusProgressFill").style.width =
           ((focusIndex + 1) / qs.length * 100) + "%";
         document.getElementById("focusHintText").textContent = c.hint;
         document.getElementById("focusPrevBtn").disabled = focusIndex === 0;
-        document.getElementById("focusNextBtn").textContent = focusIndex === qs.length - 1 ? "마치기" : "다음";
+        document.getElementById("focusNextBtn").textContent = focusIndex === qs.length - 1 ? "마치기" : "다음 →";
+        syncNextState();
         syncInputsFromState();
+        syncNextState();
         focusOverlay.scrollTop = 0;
+        animateFocus(focusSlot);
       }
       function openChunk(i) {
         focusOverlay.hidden = false;
