@@ -563,6 +563,7 @@
       .focus-stage p { font-size: 16.5px; line-height: 1.75; color: var(--ink-soft); margin: 0 0 28px; word-break: keep-all; }
       .focus-stage .stage-actions { display: flex; flex-wrap: wrap; gap: 10px; }
       .focus-stage .stage-actions .btn { min-height: 48px; padding: 12px 22px; font-size: 15px; }
+      .focus-hint[hidden] { display: none; }
       .focus-hint { position: relative; display: flex; justify-content: flex-end; margin: 10px auto 0; max-width: 780px; }
       .hint-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-soft);
         background: transparent; color: var(--ink-soft); display: flex; align-items: center; justify-content: center; }
@@ -2664,6 +2665,7 @@
         document.getElementById("tabFocusBtn").setAttribute("aria-pressed", home ? "true" : "false");
         document.getElementById("tabListBtn").setAttribute("aria-pressed", home ? "false" : "true");
         if (home) renderHome();
+        else syncInputsFromState();
       }
       document.getElementById("tabFocusBtn").addEventListener("click", function () { setView(true); });
       document.getElementById("tabListBtn").addEventListener("click", function () { setView(false); });
@@ -3069,6 +3071,7 @@
       syncInputsFromState();
       updateProgress();
       applyFilter();
+      renderHome();
 
       var toolbarEl = document.querySelector(".toolbar");
       function syncToolbarHeight() {
