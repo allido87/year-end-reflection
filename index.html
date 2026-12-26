@@ -506,7 +506,7 @@
       .focus-anim { animation: focusIn 300ms cubic-bezier(0.22, 1, 0.36, 1); }
       @media (prefers-reduced-motion: reduce) { .focus-anim { animation: none; } }
       .focus-card-slot .q { border-bottom: none; padding-top: 20px; }
-      .focus-card-slot .bookmark-btn { display: none; }
+      .focus-card-slot .bookmark-btn, .focus-card-slot .info-btn { display: none; }
       .focus-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 16px; }
       .focus-actions[hidden] { display: none; }
       .focus-actions .btn { min-height: 46px; padding: 10px 20px; }
@@ -563,10 +563,21 @@
       .focus-stage p { font-size: 16.5px; line-height: 1.75; color: var(--ink-soft); margin: 0 0 28px; word-break: keep-all; }
       .focus-stage .stage-actions { display: flex; flex-wrap: wrap; gap: 10px; }
       .focus-stage .stage-actions .btn { min-height: 48px; padding: 12px 22px; font-size: 15px; }
-      .focus-hint { max-width: 780px; margin: 18px auto 0; padding: 14px 18px; border-radius: 14px;
-        border: 1px dashed var(--line); background: var(--paper-soft); color: var(--ink-soft); font-size: 14.5px; line-height: 1.65; }
-      .focus-hint summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
-      .focus-hint p { margin: 8px 0 2px; word-break: keep-all; }
+      .focus-hint { position: relative; display: flex; justify-content: flex-end; margin: 10px auto 0; max-width: 780px; }
+      .hint-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-soft);
+        background: transparent; color: var(--ink-soft); display: flex; align-items: center; justify-content: center; }
+      .hint-btn:hover, .hint-btn:focus-visible { color: var(--accent); border-color: var(--accent); }
+      @keyframes hintPulse { 0% { box-shadow: 0 0 0 0 rgba(168,78,40,.35); } 100% { box-shadow: 0 0 0 12px rgba(168,78,40,0); } }
+      .hint-btn.pulse { animation: hintPulse 900ms ease-out 1; }
+      @media (prefers-reduced-motion: reduce) { .hint-btn.pulse { animation: none; } }
+      .hint-pop { position: absolute; right: 0; bottom: 52px; width: min(320px, 86vw); padding: 14px 16px;
+        border: 1px solid var(--line-soft); border-radius: 14px; background: var(--card); color: var(--ink-soft);
+        font-size: 14.5px; line-height: 1.65; box-shadow: var(--shadow); z-index: 5; }
+      .hint-pop[hidden] { display: none; }
+      .hint-pop p { margin: 0; word-break: keep-all; }
+      @media (hover: hover) {
+        .focus-hint:hover .hint-pop, .focus-hint:focus-within .hint-pop { display: block; }
+      }
       @media (max-width: 560px) {
         header.intro { padding-top: 22px; }
         .settings-open { margin-bottom: 12px; }
@@ -740,10 +751,12 @@
         </div>
         <ol class="q-list focus-card-slot" id="focusCardSlot"></ol>
 
-        <details class="focus-hint" id="focusHint">
-          <summary>기억이 안 난다면</summary>
-          <p id="focusHintText"></p>
-        </details>
+<div class="focus-hint" id="focusHint">
+          <button class="hint-btn" id="hintBtn" type="button" aria-label="작성 팁 보기" aria-expanded="false" aria-controls="focusHintPop">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+          </button>
+          <div class="hint-pop" id="focusHintPop" role="note" hidden><p id="focusHintText"></p></div>
+        </div>
         <div class="focus-actions">
           <button class="btn" id="focusPrevBtn" type="button">← 이전</button>
           <button class="btn" id="focusNextBtn" type="button">다음 →</button>
@@ -2098,8 +2111,6 @@
         var pop = el("div", "info-popover");
         pop.id = "info-" + q.n;
         pop.hidden = true;
-        var group = GROUP_BY_KEY[q.primary_group];
-        pop.appendChild(el("p", null, group.chapter + " · " + group.desc));
         var source = SOURCE_BY_ID[q.source_id];
         if (source) {
           pop.appendChild(el("p", null, "출처: " + source.author + " — " + source.title_summary));
@@ -2590,8 +2601,22 @@
       }
       function clearHintTimer() { if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; } }
       focusSlot.addEventListener("input", function () { hintTyped = true; clearHintTimer(); syncNextState(); });
-      focusHint.addEventListener("toggle", function () {
-        if (!focusHint.open && !hintProgrammatic) { hintUserClosed = true; clearHintTimer(); }
+      var hintBtn = document.getElementById("hintBtn");
+      var hintPop = document.getElementById("focusHintPop");
+      function closeHint() { hintPop.hidden = true; hintBtn.setAttribute("aria-expanded", "false"); }
+      hintBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var willOpen = hintPop.hidden;
+        hintPop.hidden = !willOpen;
+        hintBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        if (!willOpen) hintUserClosed = true;
+        clearHintTimer();
+      });
+      document.addEventListener("click", function (e) {
+        if (!hintPop.hidden && !focusHint.contains(e.target)) closeHint();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !hintPop.hidden) { closeHint(); hintUserClosed = true; }
       });
 
       function chunkQuestions(c) { return c.nums.map(function (n) { return BY_NUM[n]; }); }
@@ -2715,11 +2740,12 @@
         focusStage.hidden = true;
         focusSlot.hidden = false;
         focusHint.hidden = false;
-        hintProgrammatic = true; focusHint.open = false; hintProgrammatic = false;
+        closeHint();
+        hintBtn.classList.remove("pulse");
         hintTyped = false; hintUserClosed = false;
         hintTimer = setTimeout(function () {
           hintTimer = null;
-          if (!hintTyped && !hintUserClosed && stageMode === "question") focusHint.open = true;
+          if (!hintTyped && !hintUserClosed && stageMode === "question") hintBtn.classList.add("pulse");
         }, 5000);
         document.querySelector(".focus-actions").hidden = false;
         var c = CHUNKS[chunkIndex];
