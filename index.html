@@ -518,7 +518,8 @@
       .toolbar { background: var(--paper); box-shadow: 0 10px 24px -22px rgba(44,38,29,.55); }
       header.intro { padding-top: 28px; }
       .settings-open { position: static; display: flex; margin: 0 0 22px auto; }
-      .v5-tabs { display: flex; gap: 8px; margin: 26px 0 6px; }
+      .v5-tabs { display: flex; gap: 8px; margin: 16px 0 4px; }
+      .hero-actions { margin: 16px 0 10px; }
       .v5-tabs button { min-height: 44px; padding: 10px 18px; border-radius: 99px;
         border: 1px solid var(--line); background: var(--card); color: var(--ink-soft);
         font-size: 14.5px; font-weight: 700; }
@@ -528,7 +529,7 @@
       body.v5-home .status-filters, body.v5-home .filter-note, body.v5-home #emptyState,
       body.v5-home #questionArea, body.v5-home #methods, body.v5-home .closing { display: none; }
       body:not(.v5-home) #focusHome { display: none; }
-      .v5-progress-line { margin: 14px 0 4px; color: var(--muted); font-size: 14px; }
+      .v5-progress-line { margin: 10px 0 2px; color: var(--muted); font-size: 14px; }
       .v5-part { margin: 22px 0 0; }
       .v5-part h2 { font-family: Georgia, "Apple SD Gothic Neo", serif; font-size: 19px; margin: 0; display: flex; align-items: baseline; gap: 8px; }
       .v5-part .v5-part-no { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .08em; flex: none; }
@@ -556,7 +557,10 @@
       .focus-hint p { margin: 8px 0 2px; word-break: keep-all; }
       @media (max-width: 560px) {
         header.intro { padding-top: 22px; }
-        .settings-open { margin-bottom: 18px; }
+        .settings-open { margin-bottom: 12px; }
+        .focus-head { padding: 14px 0 2px; }
+        .focus-card-slot .q { padding: 18px 2px 16px; }
+        .focus-actions { margin-top: 18px; }
         .v5-chunk-grid { grid-template-columns: 1fr; gap: 8px; }
         .v5-chunk-card { min-height: 52px; }
         .q { padding: 20px 2px 18px; }
