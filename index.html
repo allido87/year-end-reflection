@@ -315,10 +315,10 @@
       }
       .bookmark-btn[aria-pressed="true"] svg { fill: var(--accent); stroke: var(--accent); }
       .q textarea {
-        width: 100%; margin-top: 14px; resize: none; overflow: hidden;
+        width: 100%; margin-top: 8px; resize: none; overflow: hidden;
         font-family: inherit; font-size: 16px; line-height: 1.7; color: var(--ink);
         background: var(--card); border: 1px solid var(--line-soft);
-        border-radius: 12px; padding: 13px 15px; min-height: 58px;
+        border-radius: 12px; padding: 10px 13px; min-height: 88px;
         box-shadow: var(--shadow); outline: none;
         transition: border-color 0.15s, box-shadow 0.15s;
       }
@@ -327,7 +327,7 @@
         border-color: var(--focus);
         box-shadow: 0 0 0 3px rgba(168, 78, 40, 0.14);
       }
-      .split-fields { margin-top: 14px; display: grid; gap: 12px; }
+      .split-fields { margin-top: 8px; display: grid; gap: 12px; }
       .split-field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink-soft); margin-bottom: 2px; word-break: keep-all; }
       .split-field textarea { margin-top: 4px; min-height: 52px; }
       .q.flash { animation: flash 1.6s ease; }
@@ -495,14 +495,15 @@
       .focus-head { display: flex; align-items: center; gap: 12px; padding: 22px 0 4px; }
       .focus-count { color: var(--muted); font-size: 14px; }
       .focus-close { margin-left: auto; }
-      .focus-card-slot .q { border-bottom: none; padding-top: 36px; }
-      .focus-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 28px; }
+      .focus-card-slot .q { border-bottom: none; padding-top: 20px; }
+      .focus-card-slot .bookmark-btn { display: none; }
+      .focus-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 16px; }
       .focus-actions .btn { min-height: 46px; padding: 10px 20px; }
       body.focus-open { overflow: hidden; }
       @media (max-width: 560px) {
         .settings-open { top: 28px; }
         .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
-        .focus-actions .btn { flex: 1 1 30%; justify-content: center; padding: 10px 8px; }
+        .focus-actions .btn { flex: 1 1 45%; justify-content: center; padding: 10px 8px; }
       }
       @media print {
         .settings-open, .hero-actions, .scope-toggle, .status-filters, .info-btn,
@@ -537,7 +538,7 @@
       .v5-chunk-card { text-align: left; padding: 12px 14px; border-radius: 12px; min-height: 52px;
         border: 1px solid var(--line-soft); background: var(--card); color: var(--ink);
         box-shadow: var(--shadow); display: flex; flex-direction: row; align-items: center; gap: 10px; }
-      .v5-chunk-card .code { color: var(--accent); font-size: 12.5px; font-weight: 700; letter-spacing: .06em;
+      .v5-chunk-card .code { color: var(--muted); opacity: 0.65; font-size: 12.5px; font-weight: 700; letter-spacing: .06em;
         flex: none; min-width: 28px; font-variant-numeric: tabular-nums; }
       .v5-chunk-card .title { font-size: 15.5px; font-weight: 700; line-height: 1.35;
         flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -564,7 +565,7 @@
         .v5-chunk-grid { grid-template-columns: 1fr; gap: 8px; }
         .v5-chunk-card { min-height: 52px; }
         .q { padding: 20px 2px 18px; }
-        .q textarea { font-size: 16px; min-height: 112px; }
+        .q textarea { font-size: 16px; min-height: 88px; }
         .focus-stage { padding-top: 36px; }
         .focus-stage .stage-actions .btn { flex: 1 1 100%; justify-content: center; }
       }
@@ -716,7 +717,7 @@
         <div class="focus-head">
           <strong id="focusTitle">한 문항씩 집중해서 쓰기</strong>
           <span class="focus-count" id="focusCount"></span>
-          <button class="btn focus-close" id="focusCloseBtn" type="button">목차 보기</button>
+          <button class="btn focus-close" id="focusCloseBtn" type="button">처음으로</button>
         </div>
 
         <div class="focus-stage" id="focusStage" hidden>
@@ -733,7 +734,6 @@
         </details>
         <div class="focus-actions">
           <button class="btn" id="focusPrevBtn" type="button">이전</button>
-          <button class="btn" id="focusSkipBtn" type="button">지금은 지나가기</button>
           <button class="btn primary" id="focusNextBtn" type="button">다음</button>
         </div>
       </div>
@@ -2014,7 +2014,7 @@
       var infoPopovers = {};
       function autoGrow(ta) {
         ta.style.height = "auto";
-        ta.style.height = Math.max(52, ta.scrollHeight || 52) + "px";
+        ta.style.height = Math.max(88, ta.scrollHeight || 88) + "px";
       }
       function refreshCard(q) {
         items[q.n].classList.toggle("answered", isAnswered(q));
@@ -2567,6 +2567,12 @@
       var focusPlaceholder = null;
       var focusQuestion = null;
       var stageMode = null; /* "intro" | "question" | "interlude" */
+      var hintTimer = null, hintTyped = false, hintUserClosed = false, hintProgrammatic = false;
+      function clearHintTimer() { if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; } }
+      focusSlot.addEventListener("input", function () { hintTyped = true; clearHintTimer(); });
+      focusHint.addEventListener("toggle", function () {
+        if (!focusHint.open && !hintProgrammatic) { hintUserClosed = true; clearHintTimer(); }
+      });
 
       function chunkQuestions(c) { return c.nums.map(function (n) { return BY_NUM[n]; }); }
       function chunkDone(c) { return countAnswered(chunkQuestions(c)); }
@@ -2631,6 +2637,7 @@
         return b;
       }
       function showStage(code, title, text, buttons) {
+        clearHintTimer();
         restoreFocusCard();
         stageMode = code === "interlude" ? "interlude" : "intro";
         focusSlot.hidden = true;
@@ -2662,7 +2669,7 @@
             focusIndex = qs.indexOf(first);
             showFocusCard();
           }),
-          stageButton("목차 보기", false, function () { exitFocus(false); })
+          stageButton("처음으로", false, function () { exitFocus(false); })
         ]);
       }
       function showInterlude() {
@@ -2675,18 +2682,24 @@
             showChunkIntro(chunkIndex + 1);
           }));
         }
-        buttons.push(stageButton("목차 보기", false, function () { exitFocus(false); }));
+        buttons.push(stageButton("처음으로", false, function () { exitFocus(false); }));
         showStage("interlude", c.title,
           "이 묶음의 장면들이 담겼어요. 잠깐 쉬어가도, 다음 묶음으로 가도 좋습니다.",
           buttons);
       }
       function showFocusCard() {
+        clearHintTimer();
         restoreFocusCard();
         stageMode = "question";
         focusStage.hidden = true;
         focusSlot.hidden = false;
         focusHint.hidden = false;
-        focusHint.open = false;
+        hintProgrammatic = true; focusHint.open = false; hintProgrammatic = false;
+        hintTyped = false; hintUserClosed = false;
+        hintTimer = setTimeout(function () {
+          hintTimer = null;
+          if (!hintTyped && !hintUserClosed && stageMode === "question") focusHint.open = true;
+        }, 5000);
         document.querySelector(".focus-actions").hidden = false;
         var c = CHUNKS[chunkIndex];
         var qs = chunkQuestions(c);
@@ -2705,7 +2718,7 @@
           ((focusIndex + 1) / qs.length * 100) + "%";
         document.getElementById("focusHintText").textContent = c.hint;
         document.getElementById("focusPrevBtn").disabled = focusIndex === 0;
-        document.getElementById("focusNextBtn").textContent = "다음";
+        document.getElementById("focusNextBtn").textContent = focusIndex === qs.length - 1 ? "마치기" : "다음";
         syncInputsFromState();
         focusOverlay.scrollTop = 0;
       }
@@ -2716,13 +2729,14 @@
       }
       function enterFocus() { openChunk(firstOpenChunk()); }
       function exitFocus(announce) {
+        clearHintTimer();
         if (focusOverlay.hidden) return;
         restoreFocusCard();
         focusOverlay.hidden = true;
         document.body.classList.remove("focus-open");
         applyFilter();
         renderHome();
-        if (announce) showToast("목차로 돌아왔어요.");
+        if (announce) showToast("처음으로 돌아왔어요.");
       }
       function advanceFocus() {
         var qs = chunkQuestions(CHUNKS[chunkIndex]);
@@ -2735,15 +2749,6 @@
         if (focusIndex > 0) { focusIndex--; showFocusCard(); }
       });
       document.getElementById("focusNextBtn").addEventListener("click", advanceFocus);
-      document.getElementById("focusSkipBtn").addEventListener("click", function () {
-        if (focusQuestion) {
-          bookmarks[focusQuestion.n] = true;
-          refreshCard(focusQuestion);
-          updateProgress();
-          scheduleSave();
-        }
-        advanceFocus();
-      });
       renderHome();
 
       /* ---------- toggles ---------- */
