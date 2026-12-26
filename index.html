@@ -289,7 +289,7 @@
       }
       .q-en {
         margin: 7px 0 0; font-size: 13.5px; line-height: 1.55;
-        color: var(--muted); font-style: italic;
+        color: var(--ink-soft); font-style: italic;
       }
       body.hide-en .q-en { display: none; }
       .q-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
@@ -493,11 +493,11 @@
       .focus-progress { position: sticky; top: 0; height: 2px; margin: 0 -20px; background: var(--line-soft); }
       .focus-progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width .25s ease; }
       .focus-head { display: flex; align-items: center; gap: 12px; padding: 22px 0 4px; }
-      .focus-count { color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; margin-left: auto; }
-      #focusTitle { color: var(--muted); font-size: 13.5px; font-weight: 600; }
-      .focus-close { background: none; border: none; box-shadow: none; color: var(--muted);
+      .focus-count { color: var(--ink-soft); font-size: 13.5px; font-variant-numeric: tabular-nums; margin-left: auto; }
+      #focusTitle { color: var(--ink-soft); font-size: 13.5px; font-weight: 600; }
+      .focus-close { background: none; border: none; box-shadow: none; color: var(--ink-soft);
         font-size: 13.5px; padding: 8px 4px; min-height: 40px; }
-      #focusPrevBtn { background: none; border: none; box-shadow: none; color: var(--muted); padding: 10px 4px; }
+      #focusPrevBtn { background: none; border: none; box-shadow: none; color: var(--ink-soft); padding: 10px 4px; }
       #focusNextBtn { background: transparent; border: 1px solid var(--line); color: var(--ink-soft);
         transition: background .2s ease, color .2s ease, border-color .2s ease; }
       #focusNextBtn.has-answer { background: var(--accent); border-color: var(--accent); color: #fff8ef; }
@@ -548,11 +548,11 @@
       .v5-chunk-card { text-align: left; padding: 12px 14px; border-radius: 12px; min-height: 52px;
         border: 1px solid var(--line-soft); background: var(--card); color: var(--ink);
         box-shadow: var(--shadow); display: flex; flex-direction: row; align-items: center; gap: 10px; }
-      .v5-chunk-card .code { color: var(--muted); opacity: 0.6; font-size: 12.5px; font-weight: 700; letter-spacing: .06em;
+      .v5-chunk-card .code { color: var(--ink); opacity: 0.68; font-size: 12.5px; font-weight: 700; letter-spacing: .06em;
         flex: none; min-width: 28px; font-variant-numeric: tabular-nums; }
       .v5-chunk-card .title { font-size: 15.5px; font-weight: 700; line-height: 1.35;
         flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .v5-chunk-card .meta { color: var(--muted); font-size: 13.5px; flex: none; font-variant-numeric: tabular-nums; }
+      .v5-chunk-card .meta { color: var(--ink-soft); font-size: 13.5px; flex: none; font-variant-numeric: tabular-nums; }
       .v5-chunk-card.done { border-color: var(--olive); }
       .v5-chunk-card.done .meta { color: var(--olive); font-weight: 700; }
       .focus-stage { max-width: 640px; margin: 0 auto; padding: 56px 0 20px; text-align: left; }
@@ -595,7 +595,7 @@
       <button type="button" class="primary" id="printNow">지금 인쇄하기</button>
       <button type="button" id="printClose">돌아가기</button>
     </div>
-    <div class="wrap">
+    <main class="wrap">
       <header class="intro">
         <button class="btn settings-open" id="settingsOpenBtn" type="button" aria-haspopup="dialog" aria-controls="settingsDrawer">설정·저장</button>
         <h1 id="mainTitle">2026년, 나를 돌아보는 질문</h1>
@@ -721,6 +721,7 @@
       </section>
     </aside>
 
+    </main>
     <section class="focus-overlay" id="focusOverlay" role="dialog" aria-modal="true" aria-labelledby="focusTitle" hidden>
       <div class="focus-progress" aria-hidden="true"><div class="focus-progress-fill" id="focusProgressFill"></div></div>
       <div class="focus-inner">
@@ -2622,7 +2623,7 @@
           }
           var card = el("button", "v5-chunk-card" + (chunkDone(c) === c.nums.length ? " done" : ""));
           card.type = "button";
-          card.setAttribute("aria-label", c.code + " " + c.title + ", " + chunkDone(c) + "/" + c.nums.length +
+          card.setAttribute("aria-label", c.code + c.title + chunkDone(c) + "/" + c.nums.length +
             (chunkDone(c) === c.nums.length ? ", 완료" : ""));
           card.appendChild(el("span", "code", c.code));
           card.appendChild(el("span", "title", c.title));
