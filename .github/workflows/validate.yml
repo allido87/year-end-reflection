@@ -31,31 +31,45 @@ jobs:
           for pat in [r"\bfetch\s*\(", r"XMLHttpRequest", r"sendBeacon", r"WebSocket", r"EventSource"]:
               if re.search(pat, html):
                   errors.append(f"external network call pattern found: {pat}")
-          for field in ["user_selected", "user_memo", "user_priority", "is_tombstoned", "year_review.db"]:
+          for field in ["user_selected", "user_memo", "user_priority", "is_tombstoned", "year_review.db", "source_ledger", "secondary_tags", "claude.ai/", "drive.google.com", "@gmail.com"]:
               for path in Path(".").rglob("*"):
                   if path.is_file() and ".git" not in path.parts and ".github" not in path.parts and field in path.read_text(encoding="utf-8", errors="ignore"):
                       errors.append(f"forbidden field {field} in {path}")
           data = json.loads(Path("public_data.json").read_text(encoding="utf-8"))
           questions = data["questions"]
-          if len(questions) != 54:
-              errors.append(f"expected 54 questions, got {len(questions)}")
-          split_expect = {18: 3, 61: 2, 75: 2, 76: 2, 82: 2, 88: 2, 90: 2}
+          if len(questions) != 56:
+              errors.append(f"expected 56 questions, got {len(questions)}")
+          split_expect = {18: 3, 75: 2, 76: 2, 82: 2, 88: 2, 90: 2}
           by_num = {q["n"]: q for q in questions}
           for n, count in split_expect.items():
               fields = by_num.get(n, {}).get("answer_fields") or []
               if len(fields) != count:
                   errors.append(f"question {n} answer_fields expected {count}, got {len(fields)}")
+          if {q["n"] for q in data["previous_questions"]} != {35, 50, 61}:
+              errors.append("previous_questions must keep 35, 50, 61 so saved answers stay visible")
+          if sorted(q["display_order"] for q in questions) != list(range(1, 57)):
+              errors.append("display_order must be 1 to 56")
+          for q in questions:
+              if not q.get("explain"):
+                  errors.append(f"question {q['n']} has no explain")
           seq = json.loads(Path("focus_sequence.json").read_text(encoding="utf-8"))
           if len(seq["parts"]) != 7:
               errors.append(f"expected 7 parts, got {len(seq['parts'])}")
           if len(seq["chunks"]) != 14:
               errors.append(f"expected 14 chunks, got {len(seq['chunks'])}")
           nums = [n for chunk in seq["chunks"] for n in chunk["nums"]]
-          if len(nums) != 54 or len(set(nums)) != 54:
-              errors.append(f"focus sequence must cover 54 unique questions, got {len(nums)}/{len(set(nums))}")
+          if len(nums) != 56 or len(set(nums)) != 56:
+              errors.append(f"focus sequence must cover 56 unique questions, got {len(nums)}/{len(set(nums))}")
           if set(nums) != set(by_num):
               errors.append("focus sequence question set differs from public_data")
+          decoder = json.JSONDecoder()
+          def embedded(name):
+              return decoder.raw_decode(html, html.index(f"var {name} = ") + len(f"var {name} = "))[0]
+          if embedded("DATA") != data:
+              errors.append("index.html DATA differs from public_data.json")
+          if embedded("CHUNKS") != seq["chunks"]:
+              errors.append("index.html CHUNKS differs from focus_sequence.json")
           if errors:
               print("\n".join(errors)); sys.exit(1)
-          print("public artifact validation passed: 54 questions, 7 parts, 14 chunks")
+          print("public artifact validation passed: 56 questions, 7 parts, 14 chunks")
           PY
