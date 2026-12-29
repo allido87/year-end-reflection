@@ -1,0 +1,8 @@
+마루 부리 (MaruBuri Regular, Version 2.000)
+
+© NAVER Corp. © NAVER Cultural Foundation Corp.
+만든 곳: AG 타이포그라피연구소 (AG Typography Institute)
+
+- 이 페이지에는 네이버에서 제공한 마루 부리 글꼴이 적용되어 있습니다.
+- MaruBuri-Regular.woff2는 고치지 않은 파일입니다. 글꼴의 권리는 네이버와 네이버문화재단에 있으며, 이 저장소의 콘텐츠와 코드에 관한 안내는 글꼴에 적용되지 않습니다.
+- 글꼴만 따로 팔 수 없습니다. 정확한 사용 조건은 네이버의 글꼴 라이선스를 따릅니다: https://hangeul.naver.com/font

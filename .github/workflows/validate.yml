@@ -69,6 +69,19 @@ jobs:
               errors.append("index.html DATA differs from public_data.json")
           if embedded("CHUNKS") != seq["chunks"]:
               errors.append("index.html CHUNKS differs from focus_sequence.json")
+          shapes = embedded("SHAPES")
+          if set(shapes["questions"]) != {str(n) for n in by_num}:
+              errors.append("SHAPES question set differs from public_data")
+          for n, shape in shapes["questions"].items():
+              if shape["pic"] is not None and shape["pic"] not in shapes["pics"]:
+                  errors.append(f"question {n} picture missing: {shape['pic']}")
+              for lines in shape["lines"]:
+                  if " ".join(t for sentence in lines for t in sentence) != by_num.get(int(n), {}).get("ko"):
+                      errors.append(f"question {n} line breaks differ from the question text")
+          if len(shapes["chunks"]) != 14 or not set(shapes["chunks"]) <= set(shapes["pics"]):
+              errors.append("SHAPES must hold a picture for each of the 14 chunks")
+          if not Path("MaruBuri-Regular.woff2").is_file() or not Path("MaruBuri-NOTICE.txt").is_file():
+              errors.append("font file or its notice is missing")
           if errors:
               print("\n".join(errors)); sys.exit(1)
           print("public artifact validation passed: 56 questions, 7 parts, 14 chunks")
